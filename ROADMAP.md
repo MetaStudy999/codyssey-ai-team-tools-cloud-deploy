@@ -1,7 +1,7 @@
 # B3-1 Cloud Deploy — Railway 미션 최종 수행 로드맵 V2.0
 
 확정일: 2026-12-04  
-상태: 기획·설계 완료(READY FOR DEVELOPMENT). 실제 개발 및 배포 결과는 각 단계의 증빙으로 별도 기록한다.
+상태: P02 설계 결과 및 P01 선행 조건은 [16장](#16-실제-진행-현황-기록)에 기록한다.
 
 ## 1. 프로젝트 기본 정보
 
@@ -87,23 +87,23 @@ Railway를 이용하여 실제 인터넷에서 접속할 수 있는 웹사이트
 
 담당: M00 · A01 · A08 · A09
 
-- [ ] P01-01. GitHub 및 로컬 최신 상태 동기화. 기존 작업·커밋 보호, 충돌 시 강제 덮어쓰기 금지.
-- [ ] P01-02. 미션·평가·조직·로드맵 문서 확인.
-- [ ] P01-03. Codex 작업자, Node.js 24 권장 환경, React/R3F/Three.js/Drei/Vite 호환성, Docker/Nginx/Playwright·WebGL 2 가용성 확인.
-- [ ] P01-04. Railway 계정·인증·실제 무료 이용 범위, 사용량 및 비용 조건 확인.
+- [x] P01-01. GitHub 및 로컬 최신 상태 동기화. 기존 작업·커밋 보호, 충돌 시 강제 덮어쓰기 금지.
+- [x] P01-02. 미션·평가·조직·로드맵 문서 확인.
+- [x] P01-03. Codex 작업자, Node.js 24 권장 환경, React/R3F/Three.js/Drei/Vite 호환성, Docker/Nginx/Playwright·WebGL 2 가용성 확인.
+- [x] P01-04. Railway 계정·인증·실제 무료 이용 범위, 사용량 및 비용 조건 확인.
 
 완료 조건: 로컬·GitHub 일치와 실행 환경·비용 조건 확인. 무료 이용 또는 인증에 차단이 있는 경우 P01 전체를 PASS로 처리하지 않고 가능한 로컬 설계·구현은 진행하되 P04 배포는 BLOCKED로 유지한다.
 
 ### P02. 클라우드 및 보안 설계
 
-담당: A02 · A03 · A04 / 지원: A11
+주 담당은 작업별 A02, A03, A04, A01·A02이며 실제 설계는 M00, 독립 검증은 A12가 수행했다.
 
-- [ ] P02-01. Railway 아키텍처와 가상 데이터센터 1개·6구역·장비 배치·실감형 UI/UX 설계.
-- [ ] P02-02. 공개/비공개 네트워크·DNS·HTTPS·PORT, 가상 통신 및 컨테이너 시나리오 설계.
-- [ ] P02-03. 최소 권한·비밀정보 보호, 모의 보안 정책과 실제 인프라 분리, 자산 라이선스 설계.
-- [ ] P02-04. AWS와 Railway의 기술 대응 관계와 차이 정리.
+- [x] P02-01. Railway 아키텍처와 가상 데이터센터 1개·6구역·장비 배치·실감형 UI/UX 설계. `PASS` (7~8장, 3D-DESIGN 2·3·5·6절).
+- [x] P02-02. 공개/비공개 네트워크·DNS·HTTPS·PORT, 가상 통신 및 컨테이너 시나리오 설계. `PASS` (7장, 8.6~8.7절, 3D-DESIGN 4절).
+- [x] P02-03. 최소 권한·비밀정보 보호, 모의 보안 정책과 실제 인프라 분리, 자산 라이선스 설계. `PASS` (14장, 3D-DESIGN 2·7절).
+- [x] P02-04. AWS와 Railway의 기술 대응 관계와 차이 정리. `PASS` (10~11장).
 
-완료 조건: 단일 서비스 구조, 네트워크, 최소 권한·보안 및 비용 통제 설계 확정. 사용자 정의 VPC·IGW·라우팅·IAM을 실제 구축한 것으로 주장하지 않는다.
+완료 조건은 7~8장의 아키텍처·공간·UI 및 성능, 네트워크·모의실습·실제 상태, 14장의 보안·라이선스·비용, 10~11장의 AWS 비교·평가·증빙 설계 확정이다. 네 작업의 실제 설계 판정과 A12 검토를 16장에 기록한다.
 
 ### P03. 웹사이트 및 컨테이너 구현
 
@@ -174,12 +174,12 @@ Railway를 이용하여 실제 인터넷에서 접속할 수 있는 웹사이트
 
 ```mermaid
 flowchart TD
-    C["ChatGPT · Codex M00 + A01~A12"] --> MCP["Codyssey AI Team MCP"]
-    MCP --> L["iMac · OrbStack Ubuntu · Node.js · Vite"]
+    C["VS Code Codex · M00 / 가용 전문 작업자"] --> L["학교 iMac · OrbStack Ubuntu · Node.js · Vite"]
     L --> G["GitHub · 지정 브랜치"]
     G --> B["Docker 다단계 빌드 · Vite dist"]
     B --> S["Railway 단일 웹 서비스 · Docker/Nginx"]
-    U["인터넷 사용자"] -->|"HTTPS 443"| P["공개 도메인 · Edge/Proxy"]
+    U["인터넷 사용자"] -. "이름 해석" .-> D["DNS 리졸버"]
+    U -->|"HTTPS 443"| P["공개 도메인 · Edge/Proxy · TLS 종료"]
     P -->|"대상 PORT"| S
     S --> W["React 정적 파일 · GLB/SVG 자산"]
     W --> L2["2D 학습관 · 8개 영역"]
@@ -190,7 +190,11 @@ flowchart TD
     L -.-> T["curl · Playwright · 실제 증빙"]
 ```
 
-React·TypeScript·Vite·Three.js·R3F·Drei, HTML·CSS·SVG, Docker·Nginx, PORT, HTTPS·DNS·Proxy, GitHub·최소 CI/CD, curl·Playwright, Usage·Billing을 사용한다. 3D 렌더링은 방문자 브라우저에서 수행하고 별도 GPU 서버를 사용하지 않는다. 목표 아키텍처이며 실제 배포 설정과 대조한다.
+이 그림은 P02 목표 구성도다. 브라우저는 먼저 DNS에서 공개 도메인의 주소 정보를 확인하고, 그 주소로 HTTPS를 연결한다. Railway Edge가 TLS를 처리하고 HTTP 요청을 B3-1 전용 환경의 웹 서비스로 전달한다. Nginx가 응답하면 Edge를 거쳐 브라우저로 돌아간다. 플랫폼의 HTTP 리다이렉션 동작, 실제 도메인, 리전 및 대상 포트는 P04에서 확인한다. [Railway 공개 네트워크](https://docs.railway.com/networking/public-networking), [도메인과 대상 포트](https://docs.railway.com/networking/domains/working-with-domains).
+
+복제본 1개의 Nginx는 컨테이너에서 `0.0.0.0:$PORT`에 수신한다. P03-03·04에서 공식 이미지의 템플릿 치환 범위를 `PORT`로 제한하고 실행 시 `nginx -t`로 생성된 설정을 검증한다. 로컬 컨테이너에는 `PORT`와 루프백 호스트 포트를 지정한다. P04-04의 공개 도메인 대상 포트, 서비스의 `PORT` 및 배포 헬스 체크 `/health`는 같은 리스너를 가리킨다. 배포 헬스 체크는 새 배포의 준비 상태를 확인한다. 인증된 운영자는 Logs·Usage·Billing에 필요한 범위로 접근한다. 환경 내부 통신 경계의 용도는 문서로 설명하며 현재 구성에는 추가 내부 서비스나 관리용 TCP 공개를 두지 않는다. [Nginx 공식 이미지의 템플릿 처리](https://github.com/nginx/docker-nginx/blob/master/entrypoint/20-envsubst-on-templates.sh), [Railway 배포 헬스 체크](https://docs.railway.com/deployments/healthchecks), [Railway 비공개 네트워크](https://docs.railway.com/networking/private-networking).
+
+2D 학습관과 Live Cloud Monitor는 기본 React 트리에 유지하고, 체험 시작 시 3D 장면 및 자산을 불러온다. 3D 전용 오류 경계와 2D 대체는 장면 로딩·렌더링 실패에도 학습관과 실제 상태 확인을 유지한다. 렌더링은 사용자 기기의 WebGL 2를 사용한다. VS Code Codex와 로컬 도구가 개발 경로이며 MCP 직접 연결은 선택적인 관리 경로다.
 
 ## 8. 웹사이트 개발 방향 — AI Cloud Lab 3D V2.0
 
@@ -225,6 +229,8 @@ React·TypeScript·Vite·Three.js·R3F·Drei, HTML·CSS·SVG, Docker·Nginx, POR
 | 08 | 프로젝트 소개 / about | B3-1·전환 이유·AI 전문팀·실제 개발 결과·GitHub 안내 |
 
 학습 내용은 한글·영문·약어, 개념, 필요성, 동작 원리, 도식·비교, 실제 적용 사례, 확인 질문, 공식 참고 자료의 순서로 구성한다. DNS 이름 해석, 가상 머신과 컨테이너의 차이, TLS/HTTPS 및 실제 플랫폼과 교육 모형의 차이를 정확하게 설명한다. 기존 앵커 이동과 2D 학습 기능을 유지한다.
+
+`#home`에서 학습 시작 → `#cloud` 및 인접 학습 영역 → `#demo`로 이어진다. 메뉴와 앞·뒤 탐색은 위 ID의 앵커를 공유해 직접 링크와 브라우저 히스토리를 지원한다. 체험관에서 3D 시작과 2D 체험을 선택할 수 있으며, 실패 시에도 2D 구역도·실습과 Live Cloud Monitor를 바로 사용할 수 있다. 3D 종료는 `#demo`의 시작 버튼에 초점을 돌려주고 학습관 복귀는 진입 링크 또는 관련 기술 영역으로 이어진다.
 
 ### 8.3. 가상 데이터센터 — 1개 공간, 6개 구역
 
@@ -263,6 +269,8 @@ React·TypeScript·Vite·Three.js·R3F·Drei, HTML·CSS·SVG, Docker·Nginx, POR
 | 가독성 | 한글 시스템 글꼴, 본문 16px 권장, 여백 4·8·16·24·32·48px, 카드 반경 12~16px |
 | 접근성 | WCAG 2.2 AA 설계 목표, 의미 구조·키보드·포커스·명암 대비·움직임 감소 |
 | 전환 | 부드러운 선택형 이동; 강제 카메라 이동·자동 재생 금지 |
+
+본문 16px 이상과 실제 선택·실습 상태의 텍스트·아이콘을 기본으로 한다. `#6366F1`은 브랜드 강조에 사용하고, 주요 버튼은 `#A5B4FC` 바탕에 `#090F1C` 글자로 표시한다. 키보드 포커스 표시, 일반 텍스트 4.5:1 대비, 24×24 CSS px 이상 조작 대상과 모바일 터치 여유를 시험한다. 실제 정상 상태는 녹색 및 텍스트로 나타내며 교육용 상태에는 가상 표시와 별도의 아이콘을 사용한다. [WCAG 2.2](https://www.w3.org/TR/WCAG22/).
 
 목표 화면(실제 실행 화면 아님):
 
@@ -315,31 +323,30 @@ LIVE CLOUD MONITOR (실제 요청)
 
 각 시나리오에 시작·단계 설명·정지·초기화를 제공한다. 모두 브라우저에서 실행되는 교육용 모의실험이다. 실제 패킷 추적, 외부 임의 URL 요청, 포트 검사, 인프라 설정·권한·자원 변경은 발생하지 않는다. 모의 상태와 실제 서비스 측정값을 명확하게 구분한다.
 
+구역·단계·모의 오류·초기화·2D 공유 상태의 구현 계약은 [3D-DESIGN.md](3D-DESIGN.md) 3~4절을 따른다. `src/simulations/`는 단계 데이터와 UI 이벤트만 처리한다.
+
 ### 8.7. 실제 클라우드 서비스 체험 (Live Cloud Monitor)
 
 - 초기 상태는 확인 전이다. 임의의 정상 상태·시간·수치를 표시하지 않는다.
-- 버튼 클릭 시 동일 출처의 /health에 GET 1회 요청한다. 캐시를 피하고 요청 중 중복 클릭을 막는다. 자동 폴링·백그라운드 반복 요청은 금지한다.
+- 버튼 클릭 시 동일 출처의 `/health`에 GET 1회 요청한다. `cache: 'no-store'`, `redirect: 'error'`를 사용하고 요청이 끝날 때까지 중복 클릭을 막는다. 자동 폴링·백그라운드 반복 요청은 금지한다.
 - HTTP 코드·응답 본문·정상/실패·브라우저 기준 요청 시작부터 본문 수신까지의 실제 시간(performance.now())·현재 페이지 HTTPS 여부·요청 완료 시각을 표시한다.
-- HTTP 200 및 고정 응답 OK일 때만 정상으로 표시한다. 비정상 응답·연결 실패·시간 초과(예: AbortController 10초)를 구분한다.
+- HTTP 200 및 고정 응답 `OK`일 때만 정상으로 표시한다. 200/본문 불일치와 200 외 응답에는 실제 코드를 남기고 안내 문구를 표시한다. 예상 밖의 본문은 공개 UI에 표시하지 않는다. 연결 실패와 시간 초과는 별도 상태로 표시한다. `AbortController`로 본문 수신까지 10초 제한을 적용하고, 창을 벗어나 컴포넌트가 해제되면 요청과 타이머를 취소한다. 재시도는 새 버튼 클릭으로 시작한다.
 - 요청 시간은 서버 내부 처리 시간만을 뜻하지 않는다. HTTPS 여부는 전체 인증서·보안 적합성 검증과 다르다. Railway 배포용 헬스 체크와 외부 실제 요청도 구분한다.
-- 응답은 안전한 텍스트로 표시하고 비밀정보를 제공하지 않는다. 3D 실패 시에도 독립적으로 동작한다.
+- Nginx는 정확한 `/health`에 `text/plain`, `Cache-Control: no-store`, 고정 본문 `OK`를 반환한다. 정적 앱 진입점과 분리하고, 없는 자산·경로는 404를 반환한다. UI는 고정 본문을 안전한 텍스트로 표시하고 3D 실패 시에도 독립적으로 동작한다.
 
 ### 8.8. 기술 스택
 
-| 기술 | 사용 목적 |
-| --- | --- |
-| Node.js 24 LTS | 권장 개발·빌드 환경 |
-| React 19 / TypeScript / Vite | UI·상태·타입 안전성·정적 빌드 |
-| Three.js / React Three Fiber 9 / Drei | 3D 그래픽·React 통합·카메라·모델·조작 |
-| WebGL 2 | 사용자 브라우저 GPU 처리 |
-| GLB/glTF / Blender(필요 시) | 자체 제작 또는 적법한 저용량 모델 |
-| PBR / Baked Lighting | 물리 기반 재질·미리 계산한 조명 |
-| HTML·CSS·SVG | 구조·화면·기술 도식 |
-| Docker / Nginx | 다단계 빌드·정적 파일·모델·/health 제공 |
-| Railway | 공개 HTTPS 웹 서비스 1개·복제본 1개 |
-| Git·GitHub·CI/CD / Playwright·curl | 버전·빌드·배포·실제 기능 시험 및 증빙 |
+| 기술 후보 | 목적 및 호환 근거 | 라이선스와 적용 |
+| --- | --- | --- |
+| Node.js 24 LTS · npm 11 | 빌드 런타임. 이번 Codex 환경은 Node `24.23.0`과 npm `11.21.3`을 확인했다. | Node.js MIT 기반, npm CLI Artistic-2.0. P03-03에서 호스트와 빌드 이미지의 버전 및 포함 구성의 라이선스를 기록한다. [Node.js 릴리스](https://nodejs.org/en/about/previous-releases), [Node.js 라이선스](https://github.com/nodejs/node/blob/v24.x/LICENSE), [npm CLI 라이선스](https://github.com/npm/cli/blob/v11.21.3/LICENSE). |
+| React · React DOM `19.3.1` | 2D UI와 DOM 렌더링. React DOM의 React peer `^19.3.1`을 같은 패치로 충족한다. | MIT. P03-01부터 적용하고 타입은 19 계열로 맞춘다. [React DOM 패키지](https://github.com/facebook/react/blob/v19.3.1/packages/react-dom/package.json). |
+| TypeScript `5.9.3` · Vite `8.4.1` · React 플러그인 `6.0.4` | 타입 검사와 정적 빌드. Vite와 플러그인의 Node 요구 범위에 Node 24가 포함되며, 플러그인 peer는 Vite `^8.0.0`이다. | Apache-2.0·MIT·MIT. P03-03에서 타입 검사와 Vite 빌드를 각각 실행한다. [TypeScript 패키지](https://github.com/microsoft/TypeScript/blob/v5.9.3/package.json), [Vite 패키지](https://github.com/vitejs/vite/blob/v8.4.1/packages/vite/package.json), [React 플러그인 패키지](https://github.com/vitejs/vite-plugin-react/blob/plugin-react%406.0.4/packages/plugin-react/package.json). |
+| Three.js `0.180.0` · R3F `9.8.2` · Drei `10.7.8` | WebGL 2 렌더링·React 장면·카메라 도구. R3F 릴리스 태그의 peer는 React·React DOM `>=19 <19.4`, Three `>=0.156`이다. Drei는 React·React DOM `^19`, R3F `^9.0.0`, Three `>=0.159`를 요구한다. | 모두 MIT. P03-02에서 Three 타입을 같은 리비전 계열로 맞추고 3D 경계 내부에서만 로딩한다. [Three.js r180](https://github.com/mrdoob/three.js/tree/r180), [R3F 릴리스](https://github.com/pmndrs/react-three-fiber/releases/tag/v9.8.2), [R3F 호환 조건](https://github.com/pmndrs/react-three-fiber/blob/v9.8.2/packages/fiber/package.json), [Drei 릴리스](https://github.com/pmndrs/drei/releases/tag/v10.7.8), [Drei 호환 조건](https://github.com/pmndrs/drei/blob/v10.7.8/package.json). |
+| WebGL 2 · GLB/glTF 2.0 · HTML/CSS/SVG · Blender 선택 | 브라우저 그래픽, 모델 형식, 자체 도식. 코드 기반 모델부터 구현하고 필요한 복합 모델은 저용량 GLB로 제작한다. | 표준 형식과 개별 자산 이용 조건을 구분한다. Blender는 GPL 로컬 제작 도구로 필요 시 사용한다. P03-02에서 자체 모델·도식과 시스템 글꼴을 기본으로 한다. [glTF 2.0](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html), [Blender 라이선스](https://www.blender.org/about/license/). |
+| Docker 다단계 · `node:24-bookworm-slim` · `nginx:1.30-alpine` | P03-03에서 빌드 이미지가 `npm ci`와 Vite 빌드를 수행하고 런타임에는 산출물과 Nginx 설정만 복사한다. P03-04에서 `PORT`와 고정 `/health`를 연결한다. | Nginx BSD-2-Clause. P03에서 공식 이미지의 실제 태그·플랫폼·다이제스트, OS 패키지와 포함 라이선스를 기록한다. [Docker 다단계 빌드](https://docs.docker.com/build/building/multi-stage/), [Node 공식 이미지](https://hub.docker.com/_/node), [Nginx 공식 이미지](https://hub.docker.com/_/nginx), [Nginx 라이선스](https://nginx.org/LICENSE). |
+| Playwright Test `1.64.1` · curl | Node 24가 Playwright Test 패키지의 `>=20` 조건을 충족한다. 브라우저용 실행 파일·OS 의존성과 실제 GPU는 P03-05에서 확인한다. | Playwright Apache-2.0, 개발·시험 의존성. P03-05·P05-02에서 브라우저 시험, P03-04·P04-05에서 curl HTTP 검증에 적용한다. [Playwright Test 패키지](https://github.com/microsoft/playwright/blob/v1.64.1/packages/playwright-test/package.json), [Playwright 설치 요건](https://playwright.dev/docs/intro). |
 
-React 19와 R3F 9 계열을 기본 안정 조합으로 검토하고 P01에서 공식 호환성 및 peerDependencies를 확인한다. Three.js·Drei·Vite 등 호환 안정 버전을 package.json·package-lock.json에 고정하고 npm ci로 재현 빌드한다. 알파·실험 버전을 사용하지 않는다. 별도 클라우드 GPU 서버는 필요하지 않으며 Railway는 Vite 산출물과 3D 자산을 제공한다.
+P01-03 후보를 재사용하고 Vite React 플러그인과 런타임 이미지 후보를 연결했다. P03-03에서 선정한 패치의 보안 공지, 실제 레지스트리의 peer·전이 의존성 및 실행 플랫폼을 확인한 뒤 `package.json`, `package-lock.json` 및 이미지 다이제스트를 고정한다. `npm ci`·타입 검사·빌드로 실제 조합을 검증하고 필요 시 지원 범위 안에서 후보를 조정한다.
 
 ### 8.9. 그래픽·성능·안정성
 
@@ -379,6 +386,17 @@ React 19와 R3F 9 계열을 기본 안정 조합으로 검토하고 P01에서 �
 
 기존 Playwright·curl 시험과 실제 스크린샷·로그를 활용한다. 3D 시안이나 모의 캡처를 실제 실행 증빙으로 사용하지 않는다. A12는 구현 작업과 분리하여 독립 검증한다. 공식 미션 대체 평가 17개는 그대로 유지한다.
 
+| 설계 기준 | 구현·검증 작업 / 책임 역할 | 시험·완료 근거 | 차단 조건 |
+| --- | --- | --- | --- |
+| 2D·8개 앵커·반응형 | P03-01 A01·A05·A11, P03-05 A10 | Playwright에서 8개 메뉴·직접 링크·키보드·폭별 배치와 2D 첫 진입의 3D 요청 0건을 확인한다. 테스트 결과·네트워크 기록을 남긴다. | 실행 환경 또는 브라우저 미확보 |
+| 6구역·탐색·품질·분해도 | P03-02 A02·A05·A06, P03-05·P05-02 A10 | 실제 WebGL 2로 구역·장비·가이드·충돌·미니맵·분해·복귀와 키보드·터치 조작을 확인한다. 캡처·Playwright 결과를 기록한다. | WebGL 2·기기 미확보 시 해당 실기 검증 보류 |
+| S01~S03 및 실제 서비스 격리 | P03-02 A01·A03·A04·A05·A06, P03-05 A10 | 정상·일시정지·재개·모의 오류·초기화와 동일한 2D 단계 내용을 확인한다. 브라우저 네트워크 기록에서 모의 제어가 실제 상태 요청·관리 호출을 만들지 않음을 확인한다. | 장면 미가용 시 3D만 보류하며 2D 모의실습은 검증 가능 |
+| 의존성·Vite·Docker·Nginx | P03-03 A06·A08, P03-05 A10 | 고정 버전·이미지로 `npm ci`, 타입 검사, Vite 빌드 및 Docker 빌드·실행을 통과한다. 설정 검증·실행 로그와 사용 다이제스트를 남긴다. | 레지스트리 접근, Node 환경 또는 Docker 엔진·이미지 미확보 |
+| 실제 `/health` | P03-04 A05·A06, P03-05 A10, P04-04·05 A03·A07 | 로컬 컨테이너의 `/`와 `/health`, 단일 클릭당 GET 1회, 연속 클릭, 200/본문 불일치·비정상 HTTP·연결 실패·10초 제한, 3D 장애 중 독립 동작을 curl·Playwright로 확인한다. 외부에서는 승인된 공개 HTTPS에서 응답을 기록한다. | 로컬 컨테이너·브라우저 또는 외부 배포 미확보에 따라 해당 검증 보류 |
+| FPS·전송량·오류·자원 해제 | P03-05·P05-02 A05·A06·A09·A10 | 3D-DESIGN 6절에 따라 FPS·전송량·WebGL 실패/손실·로딩 실패·2D 전환·반복 종료를 확인한다. 실제 기기 조건과 측정·프로파일·캡처를 남긴다. | 실제 GPU/모바일 미확보 시 성능 실측 보류. 에뮬레이션으로 기능 확인 가능 |
+| 공개·보안·비용·라이선스 | P03-03~05 A04·A06·A08·A10, P04-01~05 A03·A04·A07·A09, P05-04·05 A04·A09·A11 | 7장·14장 기준을 소스·컨테이너·설정·Usage/Billing으로 확인한다. 실제 공개 URL·HTTPS 응답·노출 설정, 의존성·SBOM·고지·자산 출처와 정리 증빙을 남긴다. | 계정 무료 범위·승인·실제 공개 환경 미확보 또는 필요한 라이선스 근거 미확보 |
+| 기존 제출물·평가 | P05-04 A02·A07·A10·A11, P06 A12·M00 | 10~11장의 17개 항목 및 네 제출물을 실제 증빙과 연결한다. A12 독립 검증과 M00 최종 판정을 기록한다. | 필수 근거 또는 독립 평가자 미확보 |
+
 ### 8.11. 책임·우선순위·비용 및 범위 통제
 
 M00 통합, A01 교육·시나리오, A02 공간·장비 배치·미니맵, A03 통신 모형, A04 보안·라이선스, A05 3D·UI/UX, A06 모델·재질·조명·렌더링·빌드, A07 배포, A08 Git·자동화, A09 비용·전송량, A10 품질 시험, A11 콘텐츠·문서, A12 독립 평가. 상세 분장은 AI-TEAM.md를 따른다.
@@ -408,36 +426,51 @@ GPU 서버, 유료 AI/3D API, 로그인·회원가입, DB, 관리자 시스템, 
 
 아래는 요구사항 추적표(RTM, Requirements Traceability Matrix)의 요약이다. 판정은 EVALUATION-RAILWAY.md의 AWS 변경 전·Railway 변경 후 기준을 그대로 사용한다. 개발과 동시에 근거를 확보하고 기존 평가 문서에 실제 증빙 경로를 연결한다. 별도 평가 시스템을 개발하지 않는다.
 
-| 평가 번호 | Railway 평가 요약 | 확인 증빙 |
+| 평가 번호 | Railway 평가 요약 | 증빙 수집 작업 및 근거 |
 | --- | --- | --- |
-| 1-1 | 프로젝트·네트워크 구성 | 실제 설정·아키텍처 |
-| 1-2 | 컨테이너·웹 서버 실행 | 빌드·실행 로그·HTTP 응답 |
-| 1-3 | 최소 포트 공개 | 공개 네트워크 설정 |
-| 1-4 | 외부 정상 접속 | 실제 URL·화면 캡처 또는 /health 응답 |
-| 1-5 | 자원 정리 | 정리 체크리스트·실제 근거 |
-| 2-1 | 네트워크 흐름 설명 | 아키텍처 구성도 |
-| 2-2 | 접근 제어 기준 설명 | 보안 설정·설명 |
-| 2-3 | 외부 접속 방식 설명 | README·PORT 설정 |
-| 2-4 | 자원 추적 기준 설명 | 자원 목록·체크리스트 |
-| 3-1 | 프록시·PORT 이해 | 기술 설명·AWS 차이 |
-| 3-2 | 권한·최소 권한 이해 | 실제 권한 설정·설명 |
-| 3-3 | 관리 포트 공개 위험 | 보안 설명·비공개 접근 대안 |
-| 3-4 | 가설·검증·로그 활용 | 장애 해결 보고서 |
-| 4-1 | 외부 접속 장애 점검 | 장애 분석 절차·로그 |
-| 4-2 | 최소 권한 문제 해결 | 권한 분석·설명 |
-| 4-3 | 서비스 확장·부하 분산 | 확장 방안·요금제 제한 설명 |
-| 4-4 | 비용 추적·정리 | Usage·Billing 근거 |
+| 1-1 | 프로젝트·네트워크 구성 | P04-01·04 실제 설정, P05-04 아키텍처 |
+| 1-2 | 컨테이너·웹 서버 실행 | P03-03·04, P04-03 빌드·실행 로그·HTTP 응답 |
+| 1-3 | 최소 포트 공개 | P04-04 공개 네트워크 설정으로 노출 범위 확인 |
+| 1-4 | 외부 정상 접속 | P04-05, P05-01 실제 URL·선택 A/B·화면 캡처 |
+| 1-5 | 자원 정리 | P05-05 정리 체크리스트·실제 근거 |
+| 2-1 | 네트워크 흐름 설명 | P04-04 확인값으로 P05-04 아키텍처 구성도 작성 |
+| 2-2 | 접근 제어 기준 설명 | P04-04 보안 설정, P05-04 공개 범위와 선택 이유 |
+| 2-3 | 외부 접속 방식 설명 | P04-05, P05-04 README의 A/B·도메인·PORT 설정 |
+| 2-4 | 자원 추적 기준 설명 | P04-01, P05-05 실습 자원 이름·ID·체크리스트 |
+| 3-1 | 프록시·PORT 이해 | P04-04 대상 포트 확인, P05-04 기술 설명·AWS 차이 |
+| 3-2 | 권한·최소 권한 이해 | P04-02 승인된 실제 범위·역할과 P05-04 설명 |
+| 3-3 | 관리 포트 공개 위험 | P04-04 미공개 설정, P05-04 인증된 관리 접근 설명 |
+| 3-4 | 가설·검증·로그 활용 | P05-03 장애 해결 보고서와 검증 로그 |
+| 4-1 | 외부 접속 장애 점검 | P05-03 DNS·PORT·배포 상태·로그 점검 기록 |
+| 4-2 | 최소 권한 문제 해결 | P05-03·04 필요한 권한 범위 분석·설명 |
+| 4-3 | 서비스 확장·부하 분산 | P05-04 병목·복제본·트래픽 분산 및 무료 요금제 제약 설명 |
+| 4-4 | 비용 추적·정리 | P05-05 Usage·Billing과 실습 자원 추적 근거 |
 
 설명형 평가를 위해 추가 유료 자원 또는 실제 복제본 확장을 요구하지 않는다. 미검증 항목은 PASS로 기록하지 않는다.
 
+### AWS 원본과 Railway 수행 범위
+
+[MISSION-RAILWAY.md](MISSION-RAILWAY.md) 7절의 대응을 사용자 학습과 제출물에 적용한다. 원본 AWS 요청 흐름과 직접 구성 항목은 개념으로 설명하며 Railway 실제 설정은 확보한 증빙으로 제시한다.
+
+| AWS 원본 | Railway 대응과 설명할 기술 차이 |
+| --- | --- |
+| VPC · Subnet | 프로젝트 내 환경·관리형 비공개 네트워크를 사용한다. 사용자 정의 CIDR·Subnet 및 내부 서비스 간 통신은 개념으로 다룬다. |
+| Internet Gateway · Route Table | 공개 도메인·Edge 및 대상 PORT를 설정한다. `0.0.0.0/0 → IGW`는 AWS 기본 경로를 설명하는 데 사용한다. Railway 대상 PORT는 HTTP 요청 전달 설정이다. |
+| EC2 · 퍼블릭 IP | 관리형 컨테이너와 Railway 제공 HTTPS 도메인을 사용한다. VM 운영·SSH·퍼블릭 IP 직접 할당은 원본 AWS 실습의 범위다. |
+| Security Group · IAM | 공개 도메인·TCP 노출 최소화와 프로젝트 역할·범위 제한 인증을 설명한다. AWS CIDR 규칙 및 API 권한 정책은 별도 개념이다. |
+| EBS · Elastic IP | 정적 서비스는 영구 볼륨 없이 운영하고 공개 이름은 Railway 도메인을 사용한다. 볼륨과 고정 IP는 학습 자료로 설명한다. |
+| Billing | Railway Usage·Billing에서 CPU·메모리·송신 트래픽과 잔여 크레딧을 확인한다. 무료 조건은 각 플랫폼·계정 및 리전에 따른다. |
+
+코디세이 공식 AWS 평가의 대체 인정은 평가자 확인이 필요하며 현재 미확인이다.
+
 ## 11. 필수 제출 결과물 및 선택 보너스
 
-| 결과물 | 제출 형태 | 담당 | 독립 검증 |
+| 결과물 | 제출 형태 | 수집할 실제 근거 | 담당 / 독립 검증 |
 | --- | --- | --- | --- |
-| 아키텍처 다이어그램 | docs/architecture.png 또는 PDF | A02, A11 | A12 |
-| 외부 접속 증빙 | README.md의 실제 URL·검증 방식·커밋·스크린샷 | A07, A10, A11 | A12 |
-| 장애 해결 보고서 | docs/troubleshooting.md 또는 PDF | A07, A10, A11 | A12 |
-| 자원 정리 체크리스트 | docs/cleanup-checklist.md | A09, A11 | A12 |
+| 아키텍처 다이어그램 | `docs/architecture.png` 또는 PDF | P04-04 공개 도메인·Edge·PORT·단일 컨테이너와 관리 경계를 확인한 후 P05-04에서 그림에 반영 | A02·A11 / A12 |
+| 외부 접속 증빙 | `README.md` 및 `docs/screenshots/` | P04-05·P05-01 외부에서 A(브라우저) 또는 B(`/health`) 최소 1개를 실행해 실제 HTTPS URL·방식·확인 시각·커밋·캡처 1장 이상 기록 | A07·A10·A11 / A12 |
+| 장애 해결 보고서 | `docs/troubleshooting.md` 또는 PDF | P05-03 실제 장애 또는 격리한 로컬 장애 1건 이상. 재현·증상 → 가설 → 검증 → 조치 → 결과 → 재발 방지를 로그·설정과 연결 | A07·A10·A11 / A12 |
+| 자원 정리 체크리스트 | `docs/cleanup-checklist.md` | P05-05 외부 증빙 보존 후 승인된 전용 자원의 종료·미생성 여부와 Usage/Billing 확인. 대상·시각·상태 기록 | A09·A11 / A12 |
 
 선택 보너스는 HTTPS 인증서 검증과 Docker 컨테이너 재현 시험 2개를 유지한다. 필수 과제 완료를 지연시키지 않는 범위에서만 수행한다.
 
@@ -494,6 +527,14 @@ codyssey-ai-team-tools-cloud-deploy/
 
 목표 구조이며 실제 구현 완료나 파일 존재를 뜻하지 않는다. 필요한 파일만 작성하며 기존 파일과 사용자 작업을 보존한다.
 
+| P03 담당 영역 | 파일·경로 | 상태 및 책임 |
+| --- | --- | --- |
+| P03-01 · A01·A05·A11 | `src/App.tsx`, `components/`, `learning/`, `styles/` | 8개 영역, 공통 내비게이션, 접근성·초점, 기본 2D 체험과 오류 경계. App은 현재 영역과 체험 진입 여부를 보유한다. |
+| P03-02 · A01~A06 | `src/datacenter/Scene.tsx`, 구역 컴포넌트 6개, `controls/`, `src/simulations/`, `public/assets/` | A02·A06 좌표·장비·모델, A05 장면·입력·미니맵, A01·A03·A04 실습 단계와 모의 정책. 구역·장비 데이터는 안정적인 ID로 2D·3D가 공유한다. 체험 세션에 모드·구역·장비·품질을 두고 프레임별 카메라 값은 참조로 관리한다. 2D에서 쓰는 텍스트·도식 메타데이터는 3D 모듈과 독립적이다. |
+| P03-03 · A06·A08 | `package.json`, `package-lock.json`, `vite.config.ts`, `tsconfig.json`, `Dockerfile`, `nginx/default.conf.template` | 의존성 고정, 정적 빌드, 최소 런타임 이미지와 정적 파일 정책. A04는 공개 파일과 보안 헤더를 검토한다. |
+| P03-04 · A05·A06 | `src/monitor/`, `nginx/default.conf.template` | 실제 요청과 상태를 컴포넌트 내부에서 관리한다. 3D 공유 상태와 모의 시간에 의존하지 않는다. Nginx는 `/health` 고정 응답과 `PORT`를 제공한다. |
+| P03-05 · A10, 지원 A04·A05·A06·A08 | `tests/` | 8.10절의 Playwright, 로컬 HTTP 및 실제 브라우저 측정. 명령·환경·커밋과 결과를 기존 증빙 위치에 기록한다. |
+
 ## 13. 학습 및 시간 배분
 
 P01 2시간(5%), P02 4시간(10%), P03 12시간(30%), P04 8시간(20%), P05 10시간(25%), P06 4시간(10%)으로 총 40시간을 배분한다. 실제 AI 개발 시간과 학습 시간은 분리한다. A01·A11은 학습자가 클라우드·네트워크·보안·장애 해결·비용 관리의 5개 학습 목표를 직접 설명하도록 지원한다.
@@ -515,6 +556,11 @@ P01 2시간(5%), P02 4시간(10%), P03 12시간(30%), P04 8시간(20%), P05 10�
 
 무료 이용 범위를 확인할 수 없으면 클라우드 배포를 시작하지 않는다. 기존 프로젝트나 계정 전체의 제한을 임의로 변경하지 않는다.
 
+- **공개 및 운영 권한** 방문자는 정적 파일과 `/health`에 접근한다. GitHub 저장소 및 Railway 운영 화면·로그·사용량·결제 정보는 승인된 사용자에게 필요한 범위로 접근을 제한한다. 배포 인증은 B3-1 프로젝트·환경 및 필요한 작업으로 범위를 좁힌다. SSH·DB·추가 TCP Proxy는 공개하지 않는다. 토큰·키는 보호된 운영 영역에 보관하고 Vite 환경 변수, 번들, 소스맵, 정적 자산 및 공유 증빙에 넣지 않는다. AWS 루트 계정 사용과 신규 AWS 자원 생성은 금지한다.
+- **웹과 모의실습** React의 텍스트 렌더링과 고정된 콘텐츠·자산 경로를 사용한다. P03-03~05에서 배포 빌드에 자체 출처 CSP를 적용한다. 기본·스크립트·스타일·연결·글꼴·이미지는 `'self'`를 기준으로 두고 `object-src 'none'`, `frame-ancestors 'none'`, `base-uri 'none'`, `form-action 'none'`을 적용한다. GLB·텍스처·CSS·`/health`를 실제 브라우저에서 함께 확인한다. 텍스처는 동일 출처의 외부 파일을 우선하고 Vite의 `build.assetsInlineLimit`은 `0`으로 적용한다. 내장 텍스처에 `blob:`이 필요한 경우 브라우저별 로더가 사용하는 `img-src` 또는 `connect-src`에서 필요한 허용을 시험한다. 디코더 도입 시 필요한 Worker·WASM 지시어도 별도로 시험한다. `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin` 및 미사용 센서 권한 제한을 검증한다. P04에서는 실제 HTTPS와 Railway Edge에서 전달된 헤더를 확인한다. 모의 네트워크·보안·컨테이너·냉각·전력 동작은 브라우저 메모리의 교육용 데이터만 변경하며 클라우드 제어·포트 검사·사용자 명령 실행과 연결되지 않는다. [CSP Level 3](https://www.w3.org/TR/CSP3/), [Vite 자산 인라인 설정](https://vite.dev/config/build-options.html#build-assetsinlinelimit), [Three.js r180 이미지 로더](https://github.com/mrdoob/three.js/blob/r180/src/loaders/ImageBitmapLoader.js#L153-L160).
+- **라이선스와 공급망** P03-03에서 잠금 파일을 기준으로 직접·전이 의존성의 라이선스·고지·보안 공지를 확인하고 의존성 감사와 `npm sbom`으로 근거를 수집한다. 런타임 이미지 다이제스트, OS 패키지 및 이미지 SBOM을 함께 확인한다. P04는 검증한 커밋과 이미지를 배포 대상으로 사용하고 P05-04는 실제 배포 버전의 구성·고지·근거를 대조한다. 자체 모델·텍스처·SVG 아이콘 및 시스템 글꼴을 기본으로 쓴다. 외부 모델·텍스처·아이콘·글꼴은 출처 URL, 작성자, 버전, 상업 이용·수정·재배포 조건과 표시 의무를 파일별로 기록한다. 권리 근거가 없으면 제품에 포함하지 않는다. [npm SBOM](https://docs.npmjs.com/cli/v11/commands/npm-sbom/), [Docker 이미지 SBOM](https://docs.docker.com/build/metadata/attestations/sbom/).
+- **무료 이용 확인** A07·A09는 실제 B3-1 대상 계정의 요금제, 잔여 무료 사용량·크레딧, 현재 사용량, CPU·메모리·전송량 기준 예상 비용 및 결제 조건을 배포 전에 확인한다. 승인과 무료 이용 조건을 충족하면 B3-1 웹 서비스와 복제본을 각 1개로 운영한다. GPU·DB·영구 볼륨·예약 작업·자동 반복 요청·유료 Agent/API는 사용하지 않는다. 확인 불가 또는 한도 초과 시 P04를 `BLOCKED`로 둔다. [Railway 무료 플랜](https://docs.railway.com/pricing/free-plan), [비용 제어](https://docs.railway.com/pricing/cost-control).
+
 ## 15. 장애 대응 및 종료 정책
 
 | 발생 상황 | 대응 |
@@ -532,25 +578,66 @@ P01 2시간(5%), P02 4시간(10%), P03 12시간(30%), P04 8시간(20%), P05 10�
 
 ## 16. 실제 진행 현황 기록
 
-초기 양식이며 실제 확인된 상태와 증빙만 업데이트한다.
+2026-12-04 P01·P02 작업 기록. 판정은 현재 확인한 증빙을 근거로 한다.
 
 | 단계 | 상태 | 실제 담당자 | 변경·증빙·차단 사유 |
 | --- | --- | --- | --- |
-| P01 준비 | 미보고 | — | — |
-| P02 설계 | 미보고 | — | — |
+| P01 준비 | PASS · 4/4 (100%) | M00 총괄·실행, A05 호환성 검토, A12 독립 검증 | 기존 로컬 작업을 보존하며 Git 동기화 완료. 문서·하네스, 환경·호환성 및 Railway Trial 사용량·비용 확인 완료. |
+| P02 설계 | PASS (4/4, 100%) | M00 설계, A12 독립 검증 | `ROADMAP.md`, `3D-DESIGN.md`, `AGENTS.md`, `README.md`에 반영. 아래 설계 증빙과 검토 기록 참조. |
 | P03 구현 | 미보고 | — | — |
-| P04 배포 | 미보고 | — | — |
+| P04 배포 | 미착수 | 배포 시 기록 | P01에서 Railway Trial 무료 이용 범위를 확인했다. P04-01에서 B3-1 전용 프로젝트를 준비하고 P04-02에서 배포 시점의 무료 이용 조건과 필요한 승인을 확인한다. |
 | P05 시험·문서 | 미보고 | — | — |
 | P06 평가·종료 | 미보고 | — | — |
 
 | 집계 | 실제 확인 결과 |
 | --- | --- |
-| 개발 완료 | 미보고 / 6 |
+| 개발 완료 | 2 / 6 (P01·P02) |
 | 필수 기능 충족 | 미보고 / 6 |
 | 필수 제출 결과물 | 미보고 / 4 |
 | 실제 평가 PASS | 미보고 / 17 |
 
 각 단계의 실제 담당자, 작업 내용, 변경 파일, 실행 결과, 증빙, 남은 작업, 사용자 조치 및 차단 사유를 보고한다. 개발 완료율은 완료 단계 수/6, 평가 PASS율은 실제 PASS 수/17로 따로 관리한다. 학습 시간 비중은 완료율로 사용하지 않는다.
+
+### P01 실행 결과 (2026-12-04 KST)
+
+| 작업 | 실제 담당자 | 진행률 | 판정 | 확인한 증빙과 제한 |
+| --- | --- | ---: | --- | --- |
+| P01-01 | M00 (A08 업무) | 25% | PASS | `git fetch` 및 `git merge --ff-only --autostash origin/main`으로 `5dce63d`에서 `cf72948`로 fast-forward했다. 기존 `3D-DESIGN.md`, `README.md`, `ROADMAP.md` 수정과 `AGENTS.md`의 로컬 설계 수정을 복원하고 동기화 전 사본과 대조했다. `P01-DEVELOPMENT-PREP.md`도 기존 사본과 일치했다. 로컬 `HEAD`와 `origin/main`의 커밋이 GitHub `main`과 일치한다. [GitHub 커밋 `cf72948`](https://github.com/MetaStudy999/codyssey-ai-team-tools-cloud-deploy/commit/cf7294887de3a95e2da8a5745c853fef16ed1b11) |
+| P01-02 | M00 (A01·A11 업무) | 25% | PASS | 기준 문서 8개와 `AGENTS.md`를 읽었다. 6단계·28개 작업, 13개 역할·3개 실무팀, 평가 17개와 기존 콘텐츠·제출 범위를 확인하고 `AGENTS.md`의 기본 운영 규칙을 적용 기준으로 확정했다. |
+| P01-03 | M00 (환경·도구·브라우저), A05 (호환성·라이선스) | 25% | PASS | OS·CLI 조회, 공식 패키지 메타데이터 대조, Playwright의 `chrome://gpu` 및 JavaScript 평가 재시도로 가용성을 확인했다. 연결된 Chrome에서 WebGL 2와 Canvas 2D 컨텍스트 생성이 성공했다. SwiftShader 소프트웨어 렌더링으로 확인했다. [Khronos WebGL 2 점검](https://get.webgl.org/webgl2/) |
+| P01-04 | M00 (A07·A09 업무) | 25% | PASS | Railway 커넥터 인증에 성공했다. 사용자가 제공한 Usage 화면에서 Trial 요금제, 잔여 기간·크레딧 및 현재·예상 사용량을 확인했다. B3-1 전용 프로젝트는 P04-01에서 준비한다. |
+
+**Railway Trial 비용 조건** 확인 시점에 Trial 크레딧이 남아 있었다. Trial은 30일 경과 또는 일회성 크레딧 소진 시 종료된다. P04-02에서 배포 시점의 잔액과 예상 사용량을 다시 확인한다. [Railway Trial 정책](https://docs.railway.com/pricing/free-plan#trial), [Railway 사용량 항목](https://docs.railway.com/projects/project-usage)
+
+**현재 개발 환경** OrbStack Ubuntu 24.04.5 LTS (`x86_64`, CPU 6개, 메모리 15GiB, 저장 공간 373GiB 가용)에서 터미널과 문서 편집, 전문 작업자 실행을 확인했다. VS Code 원격 CLI 1.148.0, Git 2.43.0, Node.js 24.23.0, npm 11.21.3, Python 3.12.3, curl 8.5.0이 확인됐다. 현재 Codex 작업을 시작한 편집기 세션과 학교 iMac 브라우저의 하드웨어 가속은 별도 확인이 필요하다. 브라우저 캐시의 Chrome 실행 파일과 연결된 Playwright의 Chrome 159.0.8154.6은 확인했다. 제품의 실제 3D 동작, PC·모바일 FPS는 P03 이후 실행 결과로 평가한다.
+
+**P01에서 확인한 호환 후보** React·React DOM `19.3.1`, TypeScript `5.9.3`, Vite `8.4.1`, Three.js `0.180.0`, R3F `9.8.2`, Drei `10.7.8`, Playwright Test `1.64.1`. Node 24.23.0에서 엔진·피어 조건 10개를 대조했다. 후보 기준 React·React DOM·Vite·Three.js·R3F·Drei는 MIT, TypeScript·Playwright Test는 Apache-2.0이다. 선정·고정 및 실제 설치 검증은 기존 설계 후보와 함께 P03에서 진행한다. 외부 3D 자산의 개별 라이선스는 적용 자산을 선정할 때 확인한다. [React DOM](https://raw.githubusercontent.com/facebook/react/v19.3.1/packages/react-dom/package.json), [TypeScript](https://raw.githubusercontent.com/microsoft/TypeScript/v5.9.3/package.json), [Vite](https://github.com/vitejs/vite/blob/v8.4.1/packages/vite/package.json), [Three.js](https://raw.githubusercontent.com/mrdoob/three.js/r180/package.json), [R3F](https://raw.githubusercontent.com/pmndrs/react-three-fiber/v9.8.2/packages/fiber/package.json), [Drei](https://raw.githubusercontent.com/pmndrs/drei/v10.7.8/package.json), [Playwright](https://raw.githubusercontent.com/microsoft/playwright/v1.64.1/packages/playwright-test/package.json)
+
+**누락 도구와 개발 영향**
+
+- Docker CLI·Compose와 기본 Docker 소켓이 없어 현재 작업공간에서 컨테이너 빌드·실행이 차단된다. P03 Docker 작업 전에 기존 OrbStack 엔진 연결 가능 여부를 확인한다. 시스템 설치 또는 권한 변경이 필요하면 관리자 승인 범위를 확인한다. [Docker Ubuntu 설치 가이드](https://docs.docker.com/engine/install/ubuntu/)
+- 호스트 Nginx가 없다. P03의 Nginx 컨테이너 계획을 적용할 수 있으며 이 때문에 호스트 설치가 필요하지는 않다.
+- 프로젝트 Playwright 모듈이 없어 로컬 제품 자동 시험은 P03의 프로젝트 의존성 구성 후 가능하다. 일반 개발 의존성 설치는 프로젝트 범위에서 처리하고 OS 브라우저 의존성 설치가 필요하면 관리자 승인을 확인한다. [Playwright 설치 가이드](https://playwright.dev/docs/intro)
+- Railway CLI와 로컬 인증 설정은 확인되지 않았다. P01에서는 기존 커넥터로 계정·프로젝트 목록을 조회하고 사용자가 제공한 대시보드 화면으로 Usage 값을 확인했다. [Railway CLI 설치 가이드](https://docs.railway.com/cli), [Railway 비용 관리](https://docs.railway.com/pricing/cost-control)
+
+**독립 검증과 종료** V01~V04 모두 `PASS`다. A12는 동기화 후 로컬·원격 커밋의 일치와 기존 작업 파일 5개의 보존을 확인해 V01을 `PASS`로 변경했다. M00이 Usage 화면을 직접 확인했고 A12는 계정 사용량 확인 결과와 Trial 정책을 재검토해 V04를 `PASS`로 변경했다. P01의 네 작업 완료를 확인하고 종료했다.
+
+### P02에 적용한 P01 결과
+
+병행한 P01의 기록을 적용했다. P01-02·03의 문서·Node 환경·호환 후보와 브라우저의 소프트웨어 WebGL 2 확인을 P02 설계 근거로 사용했다. P01-01은 설계 작업을 보존한 상태에서 원격 `main`과 동기화했다. P01-04에서는 Railway Trial 무료 이용 범위를 확인했다. B3-1 전용 프로젝트 준비 및 배포 시점의 비용·승인 확인은 P04-01~02에서 수행한다.
+
+사용자 후속 지시 후 로컬 P03 구현을 시작할 수 있다. 현재 Docker 엔진 미확보로 컨테이너 빌드·실행은 차단되며, PC·모바일 성능 실측에는 실제 하드웨어 가속 기기가 필요하다.
+
+### P02 설계 결과와 독립 검토
+
+| 작업 | 주 담당 / 지원 | M00 설계 증빙 | A12 최종 판정 |
+| --- | --- | --- | --- |
+| P02-01 | A02 / A05·A06·A07·A08·A10 | 목표 아키텍처, 공식 기술 메타데이터, 8개 메뉴, 6구역 좌표·카메라·미니맵 및 접근성·실기 측정 방법 | PASS |
+| P02-02 | A03 / A02·A04·A05·A06 | DNS와 HTTPS 요청 경로, S01~S03 단계·오류·상태, 동일 출처 실제 `/health` 규약 | PASS |
+| P02-03 | A04 / A03·A07·A08·A09·A11 | 운영 경계·CSP·정적 자산, 실제 라이선스 및 SBOM 확인 절차, 승인·비용 조건 | PASS |
+| P02-04 | A01·A02 / A03·A04·A07·A09·A11 | AWS 원본 대응·한계, 17개 평가 근거와 4개 제출물의 수집 작업 및 공식 인정 미확인 | PASS |
+
+실제 참여자는 설계 통합·문서 수정을 맡은 M00과 읽기 전용으로 검토한 별도 A12 작업자다. A12 지적에 따라 CSS/R3F 전환, 장면 활성 프레임 측정, 브라우저별 CSP와 텍스처 호환 기준을 보완했다. A12는 반영 후 네 작업을 모두 재확인했으며 P01의 기술 후보를 반영한 뒤 P02-01 호환 조건을 다시 확인했다. `git diff --check`, 고정 작업·평가 번호 비교 및 문서 링크 점검을 통과했다. 판정 범위는 P02 설계다. 제품 구현, 성능 실측, Railway 배포 및 17개 항목 평가의 실행 증빙은 후속 단계에서 확보한다.
 
 ## 17. 최종 완료 기준
 
@@ -588,4 +675,4 @@ P01 2시간(5%), P02 4시간(10%), P03 12시간(30%), P04 8시간(20%), P05 10�
 
 ## 19. 최종 종합 판정
 
-기획 및 설계 V2.0 완료(READY FOR DEVELOPMENT). 조직, 개발 목차, 미션 요구사항, 평가 기준과 완료 조건을 고정한다. 실제 개발·배포·평가 완료 상태는 아니다. 로컬 동기화, Codex 가용 상태와 Railway 무료 사용 가능 범위는 P01에서 확인한다. 이후 추가 기획이나 무한 검증 없이 확정 범위의 미션 수행에 집중한다.
+V2.0의 조직, 개발 목차, 미션 요구사항, 평가 기준과 완료 조건을 고정한다. P02 설계 결과와 후속 작업의 선행 조건은 16장을 따른다. 실제 구현·배포·평가는 P03~P06의 증빙으로 판정한다.
