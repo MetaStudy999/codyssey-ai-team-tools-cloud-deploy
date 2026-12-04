@@ -12,7 +12,8 @@
 
 | 문서 | 용도 |
 | --- | --- |
-| [MISSION-RAILWAY.md](MISSION-RAILWAY.md) | **이번 개발 기준**: Railway 전용 요구사항, 제출 결과물, 원본 17개 항목 대응 평가 기준 |
+| [MISSION-RAILWAY.md](MISSION-RAILWAY.md) | **이번 개발 기준**: Railway 전용 요구사항 및 제출 결과물 |
+| [EVALUATION-RAILWAY.md](EVALUATION-RAILWAY.md) | **이번 평가 기준**: AWS 변경 전·Railway 변경 후 17개 항목 비교, 확인 근거 및 판정 |
 | [MISSION.md](MISSION.md) | 기존 AWS 미션 요구사항 |
 | [EVALUATION.md](EVALUATION.md) | 기존 AWS 평가 체크리스트 17개 |
 
@@ -46,6 +47,7 @@
 | 항목 | 상태 |
 | --- | --- |
 | Railway 미션 문서 | 작성 완료 |
+| Railway 평가 비교 문서 | 작성 완료 (17개 항목, 미평가) |
 | AWS 원본 문서·평가표 | 보존 |
 | Railway 프로젝트/서비스 | 실제 연동 전, 미확인 |
 | 공개 URL | 미발급/미확인 |
