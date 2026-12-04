@@ -77,24 +77,66 @@ React·TypeScript·Vite·Three.js·R3F·Drei 및 Docker·Nginx 기반 웹 서비
 | 장애 해결 보고서 | docs/troubleshooting.md 또는 PDF | 미작성 |
 | 리소스 정리 | docs/cleanup-checklist.md | 미작성 |
 
+### 로컬 실행
+
+Node.js 24와 npm 11을 사용한다. P03에서 확인한 조합은 Node.js 24.23.0과 npm 11.21.3이다.
+
+```bash
+npm ci
+npm run dev
+```
+
+기본 개발 주소는 `http://127.0.0.1:5173/`이다. 제품 빌드와 미리보기는 `npm run build` 및 `npm run preview`로 실행한다. 미리보기 기본 주소는 `http://127.0.0.1:4173/`이다. 첫 화면은 2D 학습관으로 열리며, 3D 모듈은 체험 시작 버튼을 누르면 로드된다.
+
+공식 Playwright Chromium을 처음 사용하는 경우 `npx playwright install chromium`을 실행한다. `npm run check`로 TypeScript 검사, Vite 빌드와 자동 브라우저 시험을 실행한다. 기본 미리보기 시험에서는 /health UI의 오류 계약을 모의 응답으로 검증하며, Nginx 통합 시험은 다음 절차로 실행한다.
+
+```bash
+docker build -t ai-cloud-lab:b31-p03 .
+docker run --rm --name ai-cloud-lab-b31-p03 -e PORT=8080 -p 127.0.0.1:18080:8080 ai-cloud-lab:b31-p03
+```
+
+다른 터미널에서 실제 HTTP와 브라우저 시험을 실행한다. 시험을 마치면 앞 터미널에서 Ctrl+C로 전용 컨테이너를 종료한다.
+
+```bash
+curl -i http://127.0.0.1:18080/
+curl -i http://127.0.0.1:18080/health
+P03_NGINX=1 P03_TEST_URL=http://127.0.0.1:18080 npm run test:e2e
+```
+
+Live Cloud Monitor는 버튼을 누른 뒤 같은 주소의 `GET /health`를 한 번 요청한다. 정상 응답은 HTTP 200, `text/plain`, 본문 `OK`다. 시뮬레이션 상태는 브라우저 안에서 계산하며 Nginx와 통신하지 않는다. [브라우저 캡처](docs/screenshots/) · [P03 검증 기록](ROADMAP.md#p03-실행-결과-2026-12-04-kst).
+
+### 자산과 의존성
+
+- 3D 장비·공간·표지, 2D 도식·아이콘은 프로젝트 소스로 제작했고 시스템 글꼴을 사용한다.
+- 첫 화면의 [데이터센터 콘셉트 이미지](public/assets/data-center-hero.webp)는 2026-12-04 내장 ImageGen으로 생성했다. 입력은 어두운 남색 서버실 통로, 오른쪽 검은 서버 랙과 절제된 청록색 LED, 왼쪽 제목용 여백, 인물·문자·브랜드 없는 사진 구도였다. PNG 원본을 WebP로 인코딩했다. [OpenAI 콘텐츠 이용 조건](https://openai.com/policies/row-terms-of-use/).
+- 납품 소스의 [npm CycloneDX SBOM](docs/sbom-npm.cdx.json), x86_64 베이스의 [공식 Nginx SPDX SBOM](docs/sbom-nginx-linux-amd64.spdx.json), 보안 패치 적용 후 실제 [런타임 APK SBOM](docs/sbom-runtime-apk.cdx.json), 공개 번들의 [제3자 라이선스 고지](public/THIRD-PARTY-NOTICES.txt)를 기록했다.
+
+<details>
+<summary>데이터센터 콘셉트 이미지 생성 프롬프트</summary>
+
+> Generate an original photorealistic cinematic website hero background of a real-looking data center, wide landscape 3:2. Modern narrow aisle with banks of black 42U rack servers, realistic rack perforations, fine cool blue and teal status LEDs, structured brushed steel, subtle cool white ceiling strips, a few floor reflections but matte dark floor. Composition: the vanishing point at 72% of the horizontal width, high-interest illuminated servers on the entire right 57%, near left 43% fades into dark midnight navy near-black clean natural shadows for large overlaid white Korean title. Straight verticals, ground-level wide angle human eye height, atmospheric dark controlled industrial lighting, indigo navy palette with a little cold cyan. Professional architectural technology editorial photography, highly realistic and understated. No people, no wording, no branding, no graphics or overlays. The subject in the right 60% remains readable at 2.45:1 crop.
+
+</details>
+
 ### 현재 상태 및 배포 정보
 
-2026-12-04 기준 P01 개발 준비와 P02 설계는 각각 4/4를 완료했고 A12 독립 검토를 통과했다. Railway Trial 무료 이용 범위는 P01에서 확인했으며, P04에서 배포 시점의 무료 이용 조건과 필요한 승인을 다시 확인한다. [실제 진행 현황](ROADMAP.md#16-실제-진행-현황-기록).
+2026-12-04 기준 P01 개발 준비와 P02 설계는 각각 4/4를 완료했고 A12 독립 검토를 통과했다. P04 Railway 배포는 **BLOCKED (0/5)** 상태다. Railway 인증과 프로젝트 목록을 확인했고 P03 소스의 GitHub 반영을 승인받았다. 현재 무료 이용 범위와 전용 프로젝트 확인 또는 신규 생성 승인이 필요하다. [P04 실행 결과](ROADMAP.md#p04-실행-결과-2026-12-04-kst).
 
 | 항목 | 상태 |
 | --- | --- |
 | Railway 미션 문서 | 작성 완료 |
 | Railway 평가 비교 문서 | 작성 완료 (17개 항목, 미평가) |
 | AI 전문팀 조직 설계 V2.0 | 작성 완료 (P02 실제 참여 M00·A12) |
-| 최종 수행 로드맵 V2.0 | P02 PASS (4/4), P03 지시 대기 |
-| AI Cloud Lab 3D 웹사이트 기획 V2.0 | 작성 완료 (8개 콘텐츠·6구역·3개 시나리오, 실제 구현 전) |
-| 3D 그래픽·애니메이션 최종 기술 설계 | 문서 반영 (실제 구현·검증 전) |
-| AI Cloud Lab 3D V2.0 실제 구현 | 미실시 |
+| 최종 수행 로드맵 V2.0 | P01·P02 PASS, P03 결과는 ROADMAP 16장 참조 |
+| AI Cloud Lab 3D 웹사이트 V2.0 | 8개 콘텐츠, 6개 체험 구역, 3개 실습, 실제 서버 모니터 구현 |
+| 3D 그래픽·애니메이션 | WebGL 2 탐색·조감도·장비 선택·대표 서버 분해 및 2D 복구 확인 |
+| AI Cloud Lab 3D V2.0 통합 검증 | OrbStack 컨테이너 및 iMac 실측. 모바일 실기 성능은 환경 미확보 |
 | AWS 원본 문서·평가표 | 보존 |
-| Railway 프로젝트/서비스 | 실제 연동 전, 미확인 |
-| 공개 URL | 미발급/미확인 |
-| 배포 Git 커밋 및 상태 | 미확인 |
-| 외부 접속 검증 A/B | 미실시 |
+| Railway 프로젝트/서비스 | 커넥터 인증 확인, B3-1 전용 프로젝트·환경·서비스 미확인 |
+| 공개 URL 및 `/health` | 배포 차단으로 미확보 |
+| 배포 소스 | 지정 GitHub 저장소의 `main`. 배포 직전에 제품 소스가 반영된 전체 SHA를 확인 |
+| 배포 Git 커밋 및 ID | 미확보 |
+| 외부 접속 검증 A/B | 공개 URL 미확보로 미실시. 로컬 접속은 위의 [로컬 실행](#로컬-실행) 참조 |
 | Railway 대체 평가 17개 | 미실시 |
 | 공식 AWS 평가의 대체 인정 | 미확인 |
 

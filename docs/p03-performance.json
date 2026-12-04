@@ -1,0 +1,174 @@
+{
+  "dateKst": "2026-12-04",
+  "hostModel": "iMac19,1",
+  "sourceBaseline": "f911757",
+  "imageId": "sha256:7f4fd20de98b6659231a4e541dbc3c2028f8095dcc80ffef8764f90856b6e52b",
+  "network": "Browser fresh contexts; macOS loopback to OrbStack Nginx with default HTTP compression; no artificial throttling",
+  "mobilePhysical": "blocked: WebGL 2 mobile device not available",
+  "profiles": {
+    "standard": {
+      "origin": "http://127.0.0.1:32771",
+      "browser": "157.0.8103.79",
+      "hardwareRequested": true,
+      "emulatedMobile": false,
+      "graphics": {
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "renderer": "ANGLE (AMD, ANGLE Metal Renderer: AMD Radeon Pro 575X, Unspecified Version)",
+        "canvas": [
+          932,
+          620
+        ],
+        "viewport": [
+          1440,
+          1000
+        ],
+        "dpr": 1
+      },
+      "quality": "표준",
+      "initialReadyMs": 63,
+      "initialBodyBytes": 223869,
+      "initial3DRequests": 0,
+      "sceneReadyMs": 904,
+      "addedSceneBodyBytes": 293155,
+      "sceneAssets": [
+        {
+          "path": "/assets/Experience-6KGk0AYd.js",
+          "encodedBodySize": 79854
+        },
+        {
+          "path": "/assets/three-D-V_oRdx.js",
+          "encodedBodySize": 211618
+        },
+        {
+          "path": "/assets/Experience-CAGzvuue.css",
+          "encodedBodySize": 1683
+        }
+      ],
+      "sampleSeconds": 30.225,
+      "active": {
+        "frames": 1755,
+        "activeSeconds": 29.25,
+        "fps": 60,
+        "p95Ms": 17.6
+      },
+      "segments": [
+        {
+          "segment": "free movement",
+          "frames": 437,
+          "activeSeconds": 7.28,
+          "fps": 60,
+          "p95Ms": 17.6
+        },
+        {
+          "segment": "S01 with selected network device",
+          "frames": 486,
+          "activeSeconds": 8.1,
+          "fps": 60.01,
+          "p95Ms": 17.6
+        },
+        {
+          "segment": "S01 and navigation",
+          "frames": 251,
+          "activeSeconds": 4.18,
+          "fps": 60.01,
+          "p95Ms": 17.6
+        },
+        {
+          "segment": "S01 return to device",
+          "frames": 581,
+          "activeSeconds": 9.68,
+          "fps": 60,
+          "p95Ms": 17.5
+        }
+      ],
+      "memory": {
+        "geometries": 145,
+        "textures": 7,
+        "lastDrawCalls": 45
+      },
+      "maxDrawCalls": 132
+    },
+    "high": {
+      "origin": "http://127.0.0.1:32771",
+      "browser": "157.0.8103.79",
+      "hardwareRequested": true,
+      "emulatedMobile": false,
+      "graphics": {
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "renderer": "ANGLE (AMD, ANGLE Metal Renderer: AMD Radeon Pro 575X, Unspecified Version)",
+        "canvas": [
+          1398,
+          930
+        ],
+        "viewport": [
+          1440,
+          1000
+        ],
+        "dpr": 1
+      },
+      "quality": "고품질",
+      "initialReadyMs": 78,
+      "initialBodyBytes": 223869,
+      "initial3DRequests": 0,
+      "sceneReadyMs": 894,
+      "addedSceneBodyBytes": 293155,
+      "sceneAssets": [
+        {
+          "path": "/assets/Experience-6KGk0AYd.js",
+          "encodedBodySize": 79854
+        },
+        {
+          "path": "/assets/three-D-V_oRdx.js",
+          "encodedBodySize": 211618
+        },
+        {
+          "path": "/assets/Experience-CAGzvuue.css",
+          "encodedBodySize": 1683
+        }
+      ],
+      "sampleSeconds": 30.237,
+      "active": {
+        "frames": 1755,
+        "activeSeconds": 29.25,
+        "fps": 60,
+        "p95Ms": 17.4
+      },
+      "segments": [
+        {
+          "segment": "free movement",
+          "frames": 437,
+          "activeSeconds": 7.28,
+          "fps": 60,
+          "p95Ms": 17.4
+        },
+        {
+          "segment": "S01 with selected network device",
+          "frames": 485,
+          "activeSeconds": 8.08,
+          "fps": 60,
+          "p95Ms": 17.3
+        },
+        {
+          "segment": "S01 and navigation",
+          "frames": 251,
+          "activeSeconds": 4.18,
+          "fps": 59.99,
+          "p95Ms": 17.3
+        },
+        {
+          "segment": "S01 return to device",
+          "frames": 582,
+          "activeSeconds": 9.7,
+          "fps": 60.01,
+          "p95Ms": 17.4
+        }
+      ],
+      "memory": {
+        "geometries": 145,
+        "textures": 7,
+        "lastDrawCalls": 45
+      },
+      "maxDrawCalls": 132
+    }
+  }
+}

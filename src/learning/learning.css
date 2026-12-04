@@ -1,0 +1,235 @@
+.learning-lesson {
+  padding-block: clamp(2.25rem, 5vw, 4.5rem);
+  border-bottom: 1px solid var(--line, #2a384f);
+  scroll-margin-top: 6rem;
+}
+
+.lesson-heading {
+  max-width: 48rem;
+  margin-bottom: 1.5rem;
+}
+
+.lesson-english {
+  color: var(--accent, #a5b4fc);
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+}
+
+.lesson-heading h2 {
+  margin: 0.4rem 0 0.5rem;
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  letter-spacing: -0.045em;
+  line-height: 1.18;
+}
+
+.lesson-heading p,
+.lesson-concepts dd,
+.lesson-application p,
+.lesson-diagram p {
+  margin: 0;
+  color: var(--muted, #aab6cb);
+  line-height: 1.65;
+}
+
+.lesson-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.lesson-main,
+.lesson-support {
+  min-width: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.lesson-concepts,
+.lesson-application,
+.lesson-diagram,
+.lesson-quiz {
+  margin: 0;
+  border: 1px solid var(--line, #2a384f);
+  border-radius: var(--radius, 14px);
+  background: var(--surface, #111b2c);
+}
+
+.lesson-concepts,
+.lesson-application,
+.lesson-diagram {
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+
+.lesson-concepts div + div {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line, #2a384f);
+}
+
+.lesson-concepts dt,
+.lesson-application h3,
+.lesson-diagram figcaption,
+.lesson-quiz summary {
+  color: var(--text, #f8fafc);
+  font-weight: 700;
+}
+
+.lesson-concepts dt,
+.lesson-application h3,
+.lesson-diagram figcaption {
+  margin: 0 0 0.3rem;
+  font-size: 1rem;
+}
+
+.lesson-application {
+  border-inline-start: 3px solid var(--brand, #6366f1);
+}
+
+.lesson-application h3 {
+  color: var(--accent, #a5b4fc);
+}
+
+.lesson-diagram svg {
+  display: block;
+  width: 100%;
+  margin-block: 0.6rem 0.15rem;
+}
+
+.lesson-diagram-dot {
+  fill: #26344e;
+}
+
+.lesson-diagram-node {
+  fill: var(--bg, #090f1c);
+  stroke: #465175;
+}
+
+.lesson-diagram-icon-bg {
+  fill: #242a50;
+}
+
+.lesson-diagram-icon,
+.lesson-diagram-connector,
+.lesson-diagram-tick,
+.lesson-diagram-dns {
+  fill: none;
+  stroke: var(--accent, #a5b4fc);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lesson-diagram-tick {
+  stroke: #465175;
+}
+
+.lesson-diagram-dns {
+  stroke: #7dd3fc;
+  stroke-dasharray: 3 3;
+}
+
+.lesson-diagram-node-name,
+.lesson-diagram-node-detail {
+  text-anchor: middle;
+}
+
+.lesson-diagram-node-name {
+  fill: var(--text, #f8fafc);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.lesson-diagram-node-detail {
+  fill: var(--muted, #aab6cb);
+  font-size: 15px;
+}
+
+.lesson-quiz {
+  padding: 0.25rem 1rem;
+}
+
+.lesson-quiz summary {
+  min-height: 2.75rem;
+  align-content: center;
+  cursor: pointer;
+}
+
+.lesson-quiz summary::marker {
+  color: var(--accent, #a5b4fc);
+}
+
+.lesson-quiz fieldset {
+  min-width: 0;
+  margin: 0.5rem 0;
+  padding: 0;
+  border: 0;
+}
+
+.lesson-quiz legend {
+  width: 100%;
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-weight: 650;
+}
+
+.lesson-choice {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  min-height: 2rem;
+  padding: 0.35rem 0;
+  cursor: pointer;
+}
+
+.lesson-choice input {
+  flex: none;
+  accent-color: var(--brand, #6366f1);
+}
+
+.lesson-feedback p {
+  margin: 0.75rem 0;
+  color: var(--accent, #a5b4fc);
+}
+
+.lesson-references {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 1rem;
+  color: var(--muted, #aab6cb);
+  font-size: 0.84rem;
+}
+
+.lesson-references ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson-references a {
+  color: var(--accent, #a5b4fc);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.lesson-references a span {
+  margin-inline-start: 0.25rem;
+}
+
+@media (max-width: 790px) {
+  .lesson-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lesson-diagram svg {
+    max-width: 39rem;
+    margin-inline: auto;
+  }
+}
