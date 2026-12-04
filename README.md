@@ -26,7 +26,7 @@
 
 React·TypeScript·Vite·Three.js·R3F·Drei 및 Docker·Nginx 기반 웹 서비스 1개·복제본 1개로 구성한다. 3D는 방문자 브라우저에서 렌더링하며 GPU 서버를 사용하지 않는다. 2D와 실제 서버 상태는 3D와 독립 동작한다. 로그인·DB·챗봇·유료 API·관리자·결제·VR·다중 사용자·실제 디지털 트윈은 제외한다.
 
-상세 설계와 품질 목표는 [ROADMAP.md](ROADMAP.md) 8장, 업무 분장은 [AI-TEAM.md](AI-TEAM.md)를 따른다. 현재 기획안이며 실제 구현·배포 결과는 아니다.
+상세 설계와 품질 목표는 [ROADMAP.md](ROADMAP.md) 8장, 업무 분장은 [AI-TEAM.md](AI-TEAM.md)를 따른다. [3D-DESIGN.md](3D-DESIGN.md)는 고품질 3D 그래픽, AN01~AN07 애니메이션, 경량화, 접근성, 성능 및 상용 라이선스에 관한 최종 세부 기준이다. 기존 미션 범위 내에서 적용하며 실제 디지털 트윈·AI 운영·DB 등 후속 상용화 기획은 별도 승인 전 구현하지 않는다. 현재 기획안이며 실제 구현·배포 결과는 아니다.
 
 ### 배포 플랫폼 전환 (AWS → Railway)
 
@@ -40,6 +40,7 @@ React·TypeScript·Vite·Three.js·R3F·Drei 및 Docker·Nginx 기반 웹 서비
 | [EVALUATION-RAILWAY.md](EVALUATION-RAILWAY.md) | **이번 평가 기준**: AWS 변경 전·Railway 변경 후 17개 항목 비교, 확인 근거 및 판정 |
 | [AI-TEAM.md](AI-TEAM.md) | **AI 전문팀 조직 V2.0**: 13개 역할, 3개 실무팀, P01~P06 및 완료 조건 |
 | [ROADMAP.md](ROADMAP.md) | **최종 수행 로드맵 V2.0**: P01~P06, 학습 40시간, 세부 작업 및 증빙·완료 기준 |
+| [3D-DESIGN.md](3D-DESIGN.md) | **3D 최종 설계**: 애니메이션·경량화·상용 라이선스 및 후속 디지털 트윈 기획 | 
 | [MISSION.md](MISSION.md) | 기존 AWS 미션 요구사항 |
 | [EVALUATION.md](EVALUATION.md) | 기존 AWS 평가 체크리스트 17개 |
 
@@ -87,6 +88,7 @@ React·TypeScript·Vite·Three.js·R3F·Drei 및 Docker·Nginx 기반 웹 서비
 | AI 전문팀 조직 설계 V2.0 | 작성 완료 (실제 실행 전) |
 | 최종 수행 로드맵 V2.0 | 작성 완료 (P01~P06, 실제 수행 전) |
 | AI Cloud Lab 3D 웹사이트 기획 V2.0 | 작성 완료 (8개 콘텐츠·6구역·3개 시나리오, 실제 구현 전) |
+| 3D 그래픽·애니메이션 최종 기술 설계 | 문서 반영 (실제 구현·검증 전) |
 | AI Cloud Lab 3D V2.0 실제 구현 | 미실시 |
 | AWS 원본 문서·평가표 | 보존 |
 | Railway 프로젝트/서비스 | 실제 연동 전, 미확인 |
