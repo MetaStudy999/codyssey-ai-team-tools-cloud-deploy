@@ -194,6 +194,8 @@ React·TypeScript·Vite·Three.js·R3F·Drei, HTML·CSS·SVG, Docker·Nginx, POR
 
 ## 8. 웹사이트 개발 방향 — AI Cloud Lab 3D V2.0
 
+[3D-DESIGN.md](3D-DESIGN.md) 2~7절을 3D 그래픽·AN01~AN07 애니메이션·경량화·상용 라이선스의 세부 구현 기준으로 적용한다. 기존 8개 콘텐츠·6개 구역·3개 시나리오·P01~P06·평가 17개를 유지한다. 같은 문서 8~10절의 실제 디지털 트윈 상용화 확장은 후속 기획이며 이번 미션의 실행 범위가 아니다.
+
 ### 8.1. 서비스 기획
 
 | 항목 | 확정 내용 |
@@ -446,6 +448,7 @@ codyssey-ai-team-tools-cloud-deploy/
 ├── README.md
 ├── AI-TEAM.md
 ├── ROADMAP.md
+├── 3D-DESIGN.md
 ├── MISSION.md
 ├── EVALUATION.md
 ├── MISSION-RAILWAY.md
@@ -576,6 +579,7 @@ P01 2시간(5%), P02 4시간(10%), P03 12시간(30%), P04 8시간(20%), P05 10�
 | [MISSION-RAILWAY.md](MISSION-RAILWAY.md) | Railway 개발 요구사항 |
 | [EVALUATION-RAILWAY.md](EVALUATION-RAILWAY.md) | AWS 변경 전·Railway 변경 후 평가 17개 |
 | [AI-TEAM.md](AI-TEAM.md) | 전문팀 조직·업무 분장 |
+| [3D-DESIGN.md](3D-DESIGN.md) | 3D 그래픽·애니메이션·성능·상용 라이선스 세부 설계 및 후속 기획 |
 | ROADMAP.md | 본 로드맵·진행 현황·종료 기준 |
 
 기존 AGENTS.md가 있다면 그 지침을 확인한다. 별도 개발 지침 파일은 필요한 경우에만 명시된 범위에서 작성하며 본 문서 반영 과정에서는 추가하지 않는다.
