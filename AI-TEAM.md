@@ -1,4 +1,4 @@
-# B3-1 Cloud Deploy — Railway AI 전문팀 최종 조직 구성 V1.0
+# B3-1 Cloud Deploy — Railway AI 전문팀 최종 조직 구성 V2.0
 
 확정일: 2026-12-04  
 상태: 조직 설계 완료(READY FOR DEVELOPMENT). 실제 작업자 실행, 개발·배포·평가 완료를 의미하지 않는다.
@@ -48,19 +48,19 @@ M00 총괄 1개와 A01~A12 전문가 12개로 총 13개 역할을 구성한다. 
 
 | ID | 전문 역할 | 책임 및 산출물 |
 | --- | --- | --- |
-| M00 | 총괄 개발 책임자(PM) | 요구사항·범위·일정·의존성 관리, 실제 작업자 배정, 충돌 방지, 결과 통합, 단계별 보고, A12 판정 기반 완료 통제 |
-| A01 | 미션·학습 분석 | AWS 원본과 Railway 기준 분석, 요구사항 추적표(RTM), 평가 17개·제출물 4개, 학습 목표 5개 및 예상 평가 질문 관리 |
-| A02 | 클라우드 아키텍처 | 단일 프로젝트·환경·서비스 설계, AWS/Railway 차이 및 대응, 아키텍처 다이어그램, 확장·부하 분산 방안 |
-| A03 | 네트워크·통신 | 공개 도메인, 비공개 네트워크, DNS, HTTPS, Edge/Proxy, 대상 PORT, 외부 접속 및 통신 장애 분석 |
-| A04 | 정보보호·권한 | 최소 권한, 프로젝트·환경 접근 제어, 관리 포트 미공개, 토큰·환경 변수 보호, 비밀정보 노출 검사 |
-| A05 | 웹 개발·UI/UX | HTML5·CSS3·JavaScript, 반응형 웹, 미션 소개 및 기술 콘텐츠, 기본 접근성과 사용성 |
-| A06 | 컨테이너·실행 환경 | Dockerfile, Nginx, PORT 연동, /health, 재현 가능한 빌드·실행 및 로컬 점검 |
-| A07 | Railway 배포·복구 | 전용 프로젝트·서비스 재사용 우선, 승인된 GitHub 연결/CLI 배포, 공개 HTTPS, 실제 상태·로그 확인, 장애 해결 |
-| A08 | Git·자동화 | 로컬·GitHub 동기화, 버전 관리, 필요한 최소 CI/CD, 배포 커밋 추적, 승인된 변경만 반영 |
-| A09 | 비용·클라우드 운영 | 실제 무료 이용 범위, CPU·메모리·네트워크 사용량, 과금 위험·제한, 실습 자원 추적 및 정리, Billing 증빙 |
-| A10 | 시험·자동 증빙 | 웹·컨테이너 시험, 외부 HTTPS/HTTP 200, Playwright 실제 캡처, 장애 재현·복구 검증, 평가 증빙 연결 |
-| A11 | 기술 문서·발표 | README, 구성도, 트러블슈팅, 자원 정리 체크리스트, 학습 설명 및 예상 평가 질의 대응 |
-| A12 | 독립 품질·평가 | 필수 기능 6개, 제출물 4개, Railway 평가 17개 독립 판정, AWS 직접 실습과 대체 수행 구분, 증빙 기반 PASS/FAIL/BLOCKED |
+| M00 | 실감형 프로젝트 총괄 | 범위·일정·실제 작업자·의존성 관리, 2D/3D 통합, 보고, A12 기반 B3-1과 V2.0의 별도 완료 판단 |
+| A01 | 미션·실감형 교육 | AWS/Railway 요구사항, RTM, 평가 17개·제출물 4개·학습 목표 5개, 콘텐츠 8개·시나리오 3개·확인 질문 |
+| A02 | 클라우드·공간 설계 | AWS 비교, 가상 데이터센터 1개·6구역·장비 배치·미니맵, 구성도·확장 설명 |
+| A03 | 네트워크·통신 모형 | DNS·HTTPS·Proxy·PORT, 데이터 이동·가상 포트 오류, 실제 외부 접속·통신 장애 |
+| A04 | 정보보호·권한·저작권 | 최소 권한·관리 포트·토큰·모의 보안 정책, 실제 인프라 조작 방지, 정보 노출·라이선스 검사 |
+| A05 | 실감형 웹·UI/UX | React·TypeScript·Three.js·R3F, 2D·3D 탐색·가이드·미니맵·장비 상호작용·모바일·접근성 |
+| A06 | 그래픽·컨테이너 엔지니어 | 대표 모델·분해도·PBR·조명·렌더링·지연 로딩·최적화, Vite·Docker·Nginx·PORT·/health |
+| A07 | Railway 배포·복구 | 전용 프로젝트 재사용 우선, 승인된 배포·공개 HTTPS·실제 상태·로그·장애 해결 |
+| A08 | Git·개발 자동화 | 동기화·호환 안정 버전·잠금 파일·npm ci·CI/CD·배포 커밋·승인된 변경 |
+| A09 | 비용·운영 | 실제 무료 범위·CPU·메모리·3D 전송량·과금 위험, 단일 서비스·자원 정리·Billing |
+| A10 | 그래픽·기능 시험 | 2D/3D 실제 브라우저·장비·시나리오·FPS·전송량·모바일·WebGL 대체·Playwright·HTTP 증빙 |
+| A11 | 콘텐츠·기술 문서 | 한글/영문/약어·장비 도식·참고 자료·자산 출처·라이선스, README·구성도·장애·정리 문서·발표 |
+| A12 | 독립 품질 평가 | 기술 정확성·실감형 구현, 필수 기능 6개·제출물 4개·평가 17개, B3-1/V2.0/공식 AWS 인정 구분 |
 
 ## 4. 협업 체계
 
@@ -71,10 +71,10 @@ A01의 미션 분석 → A02~A04 설계 및 보안 → A05·A06·A08 구현 → 
 | 단계 | 개발 내용 | 담당 | 완료 조건 |
 | --- | --- | --- | --- |
 | P01 | 미션 분석 및 개발 준비 | M00, A01, A08, A09 | 최신 GitHub·로컬 일치, 기존 작업 보존, Codex·도구 가용성 및 Railway 계정의 실제 무료 이용 범위 확인 |
-| P02 | 클라우드·보안 설계 | A02, A03, A04 | 단일 웹 서비스 구조, 공개 도메인·PORT, 권한·보안 및 비용 통제 설계 확정 |
-| P03 | 웹·컨테이너 구현 | A05, A06, A08 | 재현 가능한 로컬 빌드·실행, / 및 /health 정상 HTTP 응답 |
+| P02 | 클라우드·보안 설계 | A02, A03, A04 | 단일 웹 서비스·실감형 공간, 공개 도메인·PORT, 권한·보안·비용 설계 확정 |
+| P03 | 웹·컨테이너 구현 | A05, A06, A08 | 재현 가능한 React/Vite·Docker 빌드, 독립 2D·3D 구현, / 및 /health 정상 HTTP 응답 |
 | P04 | Railway 실제 배포 | A03, A04, A07, A09 | 비용·승인 조건 충족, 실제 공개 HTTPS 접속, 배포 커밋·상태 기록 |
-| P05 | 통합 시험·제출 자료 | A09, A10, A11 | 외부 접속 A/B 택 1 이상 실제 증빙, 장애 사례, 필수 제출물 4개, 승인된 실습 자원 정리 및 비용 확인 |
+| P05 | 통합 시험·제출 자료 | A09, A10, A11 | 외부 접속 실제 증빙, 3D 내부 품질 시험, 장애 사례, 필수 제출물 4개, 승인된 자원 정리·비용 확인 |
 | P06 | 독립 평가·종료 | M00, A12 | 17개 평가 실제 판정, 필수 기능·제출물·로컬 동기화 확인, 최종 PASS/FAIL/BLOCKED 보고 |
 
 P01의 무료 이용 또는 인증 조건이 충족되지 않으면 유료 전환이나 승인 우회 없이 클라우드 작업을 차단한다. 가능한 로컬 개발 범위는 진행할 수 있으며 미확인 항목은 BLOCKED로 기록한다. P05에서는 외부 접속 증빙을 먼저 확보한 다음 실습 자원을 정리한다.
@@ -83,46 +83,31 @@ P01의 무료 이용 또는 인증 조건이 충족되지 않으면 유료 전�
 
 ```mermaid
 flowchart TD
-    C["ChatGPT / Codex M00 / A01~A12"] --> MCP["Codyssey AI Team MCP"]
-    MCP --> L["iMac · OrbStack Ubuntu"]
+    C["ChatGPT · Codex M00 + A01~A12"] --> MCP["Codyssey AI Team MCP"]
+    MCP --> L["iMac · OrbStack Ubuntu · Node.js · Vite"]
     L --> G["GitHub · 지정 브랜치"]
-    G --> B["Railway 컨테이너 빌드·배포"]
-    B --> S["웹 서비스 컨테이너 · Nginx"]
-    U["인터넷 사용자"] -->|"HTTPS :443"| P["공개 도메인 · Railway Edge/Proxy"]
+    G --> B["Docker 다단계 빌드 · Vite dist"]
+    B --> S["Railway 단일 웹 서비스 · Docker/Nginx"]
+    U["인터넷 사용자"] -->|"HTTPS 443"| P["공개 도메인 · Edge/Proxy"]
     P -->|"대상 PORT"| S
-    S --> W["GET / · 웹사이트"]
+    S --> W["React 정적 파일 · GLB/SVG 자산"]
+    W --> L2["2D 학습관 · 8개 영역"]
+    W --> R["3D 가상 데이터센터 · Three.js / R3F"]
+    R --> GPU["WebGL 2 · 사용자 기기의 GPU"]
     S --> H["GET /health · HTTP 200 / OK"]
-    S -.-> O["Logs · Usage · Billing"]
+    S -.-> O["운영자용 Logs · Usage · Billing"]
     L -.-> T["curl · Playwright · 실제 증빙"]
 ```
 
-기술 구성: HTML5·CSS3·JavaScript, Docker·Nginx, 환경 변수 PORT, Railway 공개 도메인·HTTPS·DNS·Proxy, Git·GitHub·최소 CI/CD, curl·Playwright, Usage·Billing, Markdown·PNG/PDF. 그림은 목표 구조이며 제출용 구성도는 실제 배포 결과와 대조한다.
+React·TypeScript·Vite·Three.js·R3F·Drei, HTML·CSS·SVG, Docker·Nginx, PORT, HTTPS·DNS·Proxy, GitHub·최소 CI/CD, curl·Playwright, Usage·Billing을 사용한다. 3D 렌더링은 방문자 브라우저에서 수행하고 별도 GPU 서버를 사용하지 않는다. 목표 아키텍처이며 실제 배포 설정과 대조한다.
 
-## 7. 웹사이트 최종 개발 방향 — AI Cloud Lab V1.0
+## 7. 웹사이트 최종 개발 방향 — AI Cloud Lab 3D V2.0
 
-서비스명 AI Cloud Lab(인공지능 클라우드 기술 학습·체험관), 슬로건 배우고, 이해하고, 직접 경험하다(Learn · Build · Experience). AI·소프트웨어 학습자와 개발 입문자를 대상으로 무료 공개 학습 웹사이트를 만든다.
+[ROADMAP.md](ROADMAP.md) 8장을 실감형 웹사이트 상세 기준으로 사용한다. 브랜드 AI Cloud Lab 3D, 슬로건 지식에서 경험으로, 경험에서 이해로. 기존 8개 콘텐츠 및 7번 체험관에 가상 데이터센터 1개·6구역·3개 시나리오와 실제 /health 체험을 제공한다.
 
-[ROADMAP.md](ROADMAP.md)의 8장을 웹사이트 사이트맵·콘텐츠 작성 표준·디자인 시스템·서비스 체험 기능의 상세 기준으로 사용한다. 단일 반응형 페이지의 8개 영역(홈, 클라우드 기초, 네트워크, 컨테이너, 정보보호, 배포 실습, 서비스 체험, 프로젝트 소개)을 구현한다. 실시간 체험은 방문자가 직접 버튼을 눌러 /health를 호출하고 실제 상태·HTTP 코드·응답·요청 소요 시간·HTTPS·확인 시각·오류를 표시한다. 자동 반복 요청이나 허위 상태 표시는 금지한다.
+A01·A11 콘텐츠·시나리오, A02·A03·A04 공간·통신·보안, A05·A06 React·Three.js·R3F UI/UX 및 모델·분해도·성능, A07·A08 실제 배포·재현 빌드, A09 비용·전송량, A10 실제 브라우저 시험·증빙, A12 독립 검증을 담당한다. 13개 역할과 6단계를 유지한다.
 
-기존 역할별 책임을 아래와 같이 구체화한다. 신규 작업자나 개발 단계를 추가하지 않는다.
-
-| 담당 | AI Cloud Lab 추가 책임의 구체화 |
-| --- | --- |
-| M00 | 기존 미션 범위 내 콘텐츠·구현 통합 및 종료 통제 |
-| A01 | 학습 콘텐츠 기획, 한글·영어·약어, 확인 질문, 공식 참고 자료 |
-| A02 | 클라우드·AWS/Railway 비교 및 SVG 아키텍처 시각화 |
-| A03 | IP·DNS·PORT·HTTP/HTTPS·Proxy 학습 설명과 통신 검증 |
-| A04 | TLS·최소 권한·비밀정보 보호 설명, 공개 콘텐츠 정보 노출 검사 |
-| A05 | 브랜드·8개 영역·반응형 UI/UX·기본 접근성·실제 체험 화면 구현 |
-| A06 | Docker·Nginx·PORT·/health 구현 및 체험 요청의 정상 응답 확인 |
-| A07 | 실제 Railway 배포 및 공개 HTTPS·장애 복구 |
-| A08 | 필요한 소스·빌드·배포 자동화 및 GitHub 권한 보호 |
-| A09 | 무료 사용 범위 확인 및 반복 요청·불필요한 자원에 의한 비용 통제 |
-| A10 | 콘텐츠·메뉴·반응형 화면·실제 응답·오류 처리 시험 및 Playwright 증빙 |
-| A11 | 학습 콘텐츠 기술 설명·참고 자료·제출 문서·발표 지원 |
-| A12 | 기술 정확성, 실제 체험과 증빙, 기존 Railway 평가 17개 독립 확인 |
-
-비공개 저장소 정보 및 운영 인증정보를 공개하지 않는다. 로그인, 회원가입, DB, AI 챗봇, 관리자 페이지, 유료 API, 결제 기능은 추가하지 않는다. 기존 P01~P06, 13개 전문 역할과 평가 17개는 유지한다.
+2D 학습관·실제 서버 상태를 먼저 완성하고 3D를 지연 로딩하여 분리한다. 기본 미션 배포를 불필요하게 차단하지 않으며 3D 미완성 상태에서 V2.0 완료를 선언하지 않는다. 모의실험은 실제 인프라를 조작하지 않는다. 자체 제작 모델 우선, 외부 자산 상업 이용·재배포 조건 및 출처 기록, 무료 사용 범위와 비밀정보 보호를 준수한다. VR·다중 사용자·실제 디지털 트윈·정밀 물리 시뮬레이션·DB·유료 API 등은 제외한다.
 
 ## 8. 평가 및 품질 관리
 
@@ -154,31 +139,52 @@ flowchart TD
 ```text
 codyssey-ai-team-tools-cloud-deploy/
 ├── README.md
+├── AI-TEAM.md
+├── ROADMAP.md
 ├── MISSION.md
 ├── EVALUATION.md
 ├── MISSION-RAILWAY.md
 ├── EVALUATION-RAILWAY.md
-├── AI-TEAM.md
+├── package.json
+├── package-lock.json
+├── vite.config.ts
+├── tsconfig.json
 ├── Dockerfile
-├── railway.toml                 # 필요한 경우
+├── index.html
+├── railway.toml                 # 필요 시
 ├── nginx/
 │   └── default.conf.template
+├── src/
+│   ├── App.tsx
+│   ├── components/
+│   ├── learning/
+│   ├── datacenter/
+│   │   ├── Scene.tsx
+│   │   ├── ServerRoom.tsx
+│   │   ├── NetworkRoom.tsx
+│   │   ├── SecurityZone.tsx
+│   │   ├── ContainerZone.tsx
+│   │   ├── CoolingSystem.tsx
+│   │   ├── PowerSystem.tsx
+│   │   └── controls/
+│   ├── simulations/
+│   ├── monitor/
+│   └── styles/
 ├── public/
-│   ├── index.html
-│   ├── style.css
-│   ├── script.js                # 메뉴·실제 상태 확인
-│   └── assets/                  # 필요한 SVG·아이콘·구성도만
+│   └── assets/
+│       ├── models/
+│       ├── textures/
+│       └── diagrams/
 ├── tests/
-│   └── smoke-test.sh
 └── docs/
-    ├── architecture.png         # 또는 PDF
-    ├── troubleshooting.md       # 또는 PDF
+    ├── architecture.png
+    ├── troubleshooting.md
     ├── cleanup-checklist.md
     └── screenshots/
         └── deployment.png
 ```
 
-위 목록은 목표이며 실제 현재 파일 목록이 아니다. 필요한 파일만 작성하고 기존 파일은 보존한다.
+목표 구조이며 실제 구현 완료나 파일 존재를 뜻하지 않는다. 필요한 파일만 작성하며 기존 파일과 사용자 작업을 보존한다.
 
 ## 11. 운영·보안·비용 통제
 
@@ -221,6 +227,8 @@ codyssey-ai-team-tools-cloud-deploy/
 
 M00은 A12 독립 검증을 근거로 P01~P06 완료, 필수 기능 6개, 실제 Railway 배포 및 외부 접속, 제출물 4개, 평가 17개, 보안·비용 통제와 GitHub·로컬 일치를 확인한다. 필수 조건이 충족될 때만 Railway 수행 PASS로 보고하고 종료한다. 미충족은 FAIL, 검증 차단은 BLOCKED로 보고하며 필요한 사용자 조치를 명시한다. 공식 AWS 평가의 대체 인정은 평가자의 확인 전에는 선언하지 않는다.
 
+**별도 완료 판정:** B3-1 Railway 미션은 기존 필수 기능 6개·실제 외부 접속·평가 17개·제출물 4개·종료 조건으로 판단한다. AI Cloud Lab 3D V2.0은 8개 콘텐츠·6개 가상 구역·3개 시나리오·탐색과 장비 상호작용·실제 서비스 체험·내부 품질 검증까지 충족해야 완료다. 3D 미충족은 V2.0 FAIL/BLOCKED로 별도 보고하며 기본 미션 결과와 공식 AWS 대체 인정 여부도 구분한다.
+
 ## 15. 최종 결론
 
-조직 설계 V1.0을 확정한다. 별도의 조직 확대나 기획 단계 추가 없이 P01부터 착수할 수 있다. 실제 작업자 실행, 로컬 최신 동기화 및 Railway 계정의 무료 이용 범위는 P01에서 확인한다. 본 문서는 조직 설계 기준이며 실제 개발·배포·평가 증빙이 아니다.
+조직 설계 V2.0을 확정한다. 별도의 조직 확대나 기획 단계 추가 없이 P01부터 착수할 수 있다. 실제 작업자 실행, 로컬 최신 동기화 및 Railway 계정의 무료 이용 범위는 P01에서 확인한다. 본 문서는 조직 설계 기준이며 실제 개발·배포·평가 증빙이 아니다.
