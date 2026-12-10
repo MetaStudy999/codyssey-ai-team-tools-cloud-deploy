@@ -1,4 +1,8 @@
-# B3-1 Cloud Deploy — Railway AI 전문팀 최종 조직 구성 V2.0
+# B3-1 Cloud Deploy — OCI AI 전문팀 최종 조직 구성 V2.0
+
+> **2026-12-11 플랫폼 전환:** AWS → OCI가 현행 기준이다. [MISSION-OCI.md](MISSION-OCI.md), [EVALUATION-OCI.md](EVALUATION-OCI.md)가 플랫폼 관련 기존 Railway 지침보다 우선한다. 기존 역할·작업 ID·단계·제품 기능·검증 범위는 유지한다. Railway 특화 설정과 과거 판정은 이력으로만 해석하며 OCI 완료 증빙으로 재사용하지 않는다. 실제 배포는 기존 오사카 AMD VM/Nginx를 재사용하고, iMac에서 빌드한 산출물을 SSH로 전송한다. 실제 제품 배포와 독립 평가 전에는 완료를 선언하지 않는다.
+
+A07은 OCI VM·Nginx 배포와 복구, A09는 OCI 무료 사용량/비용, A03·A04는 VCN·보안 목록·OS 방화벽·IAM 검증을 담당한다. M00+A01~A12 역할과 팀 수는 유지한다.
 
 확정일: 2026-12-04  
 상태: 조직 설계 완료(READY FOR DEVELOPMENT). 실제 작업자 실행, 개발·배포·평가 완료를 의미하지 않는다.
