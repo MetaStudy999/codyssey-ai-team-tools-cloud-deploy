@@ -1,9 +1,13 @@
 # AI Cloud Lab 3D V2.0 — 3D 그래픽·애니메이션 최종 기술 설계 및 상용화 확장안
 
+> **2026-12-11 플랫폼 전환:** AWS → OCI가 현행 기준이다. [MISSION-OCI.md](MISSION-OCI.md), [EVALUATION-OCI.md](EVALUATION-OCI.md)가 플랫폼 관련 기존 Railway 지침보다 우선한다. 기존 역할·작업 ID·단계·제품 기능·검증 범위는 유지한다. Railway 특화 설정과 과거 판정은 이력으로만 해석하며 OCI 완료 증빙으로 재사용하지 않는다. 실제 배포는 기존 오사카 AMD VM/Nginx를 재사용하고, iMac에서 빌드한 산출물을 SSH로 전송한다. 실제 제품 배포와 독립 평가 전에는 완료를 선언하지 않는다.
+
+S01의 실제 서비스 흐름은 인터넷 → OCI IGW → 퍼블릭 서브넷 → VM 보안 목록/OS 방화벽 → Nginx, S03은 GitHub → iMac 빌드 → SSH 산출물 전송 → OCI Nginx로 변경한다. Docker 모의실습 자체는 유지한다.
+
 작성일: 2026-12-04  
 상태: 설계 기준(구현·배포·시험 전)  
 대상: B3-1 Cloud Deploy / tools.cloud-deploy  
-관련: [README.md](README.md), [ROADMAP.md](ROADMAP.md) 8장, [AI-TEAM.md](AI-TEAM.md), [MISSION-RAILWAY.md](MISSION-RAILWAY.md), [EVALUATION-RAILWAY.md](EVALUATION-RAILWAY.md)
+관련: [README.md](README.md), [ROADMAP.md](ROADMAP.md) 8장, [AI-TEAM.md](AI-TEAM.md), [MISSION-OCI.md](MISSION-OCI.md), [EVALUATION-OCI.md](EVALUATION-OCI.md)
 
 ## 1. 적용 범위 및 변경 관리
 
