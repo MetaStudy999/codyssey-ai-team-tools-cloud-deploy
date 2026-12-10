@@ -1,5 +1,9 @@
 # AI Cloud Lab 3D V2.0 — P01 개발 준비 실행 지시문
 
+> **2026-12-11 플랫폼 전환:** AWS → OCI가 현행 기준이다. [MISSION-OCI.md](MISSION-OCI.md), [EVALUATION-OCI.md](EVALUATION-OCI.md)가 플랫폼 관련 기존 Railway 지침보다 우선한다. 기존 역할·작업 ID·단계·제품 기능·검증 범위는 유지한다. Railway 특화 설정과 과거 판정은 이력으로만 해석하며 OCI 완료 증빙으로 재사용하지 않는다. 실제 배포는 기존 오사카 AMD VM/Nginx를 재사용하고, iMac에서 빌드한 산출물을 SSH로 전송한다. 실제 제품 배포와 독립 평가 전에는 완료를 선언하지 않는다.
+
+P01-04의 Railway CLI 예시와 계정 확인 절차는 과거 이력이다. OCI 계정 유형·홈 리전·기존 VM/VCN·사용량과 비용을 읽기 전용으로 확인한다. 인증정보를 저장소에 기록하지 않는다. 나머지 기존 P01 단계 및 V01~V04는 유지한다.
+
 ## 1. 프로젝트 기본 정보
 
 - 프로젝트: Codyssey AI Team Tools Cloud Deploy
@@ -12,7 +16,7 @@
 - GitHub: https://github.com/MetaStudy999/codyssey-ai-team-tools-cloud-deploy
 - 브랜치: main
 - 직전 확인 커밋: 5dce63d
-- 배포 플랫폼: Railway
+- 배포 플랫폼: OCI
 
 ## 2. 총괄 실행 지시
 
