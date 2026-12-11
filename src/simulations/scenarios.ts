@@ -20,22 +20,22 @@ export const scenarios: Record<ScenarioId, Scenario> = {
   S01: {
     id: 'S01',
     title: '네트워크 데이터 이동',
-    summary: 'DNS로 주소를 확인한 브라우저가 HTTPS로 요청을 보내면, 프록시가 내부 서버에 전달합니다. 대상 포트를 바꿔 연결이 어디에서 멈추는지 확인하세요.',
+    summary: '브라우저의 HTTP 요청이 OCI 인터넷 게이트웨이와 퍼블릭 서브넷, 방화벽을 거쳐 Nginx에 도달합니다. 포트 일치 여부를 바꿔 가상 오류를 확인하세요.',
     steps: [
-      { name: '브라우저', detail: '사용자가 공개 도메인을 입력합니다.' },
-      { name: 'DNS 조회', detail: '이름 해석 단계에서 도메인의 주소를 확인하고 브라우저로 돌려줍니다.' },
-      { name: 'HTTPS 연결', detail: '브라우저가 해석한 주소에 연결하고 TLS로 보호된 HTTP 요청을 보냅니다.' },
-      { name: 'Railway Edge', detail: 'Edge가 공개 HTTPS 연결을 처리하고 서비스를 선택합니다.' },
-      { name: '대상 PORT', detail: '프록시가 컨테이너의 수신 포트로 요청을 전달합니다.' },
-      { name: 'Docker · Nginx', detail: '컨테이너의 Nginx가 요청 경로를 읽고 정적 파일 또는 상태 응답을 준비합니다.' },
-      { name: 'HTTP 응답', detail: '응답이 Nginx에서 Edge를 거쳐 브라우저로 돌아갑니다.' },
+      { name: '브라우저', detail: '사용자가 공개 IP 또는 도메인을 입력합니다.' },
+      { name: 'DNS 조회', detail: '도메인을 사용하면 DNS에서 주소를 확인합니다. 공인 IP 직접 접속은 DNS 조회가 필요하지 않습니다.' },
+      { name: 'HTTP 연결', detail: '브라우저가 공개 IP의 80번 포트로 HTTP 연결을 요청합니다.' },
+      { name: 'OCI IGW · VCN', detail: '인터넷 게이트웨이와 퍼블릭 서브넷 경로를 통해 가상 서버로 전달합니다.' },
+      { name: '방화벽 · PORT', detail: 'OCI 보안 목록과 Ubuntu 방화벽이 허용한 포트와 Nginx 수신 포트를 확인합니다.' },
+      { name: 'OCI VM · Nginx', detail: '가상 서버의 Nginx가 정적 파일 또는 상태 응답을 준비합니다.' },
+      { name: 'HTTP 응답', detail: '응답이 허용된 경로를 통해 브라우저로 돌아갑니다.' },
     ],
     outcome: '가상 응답이 브라우저에 도착했습니다.',
   },
   S02: {
     id: 'S02',
     title: '정보보호 및 접근 제어',
-    summary: '교육용 HTTPS 전용 정책에 연결을 요청해 보세요. 이 모형의 결과는 실제 Railway 방화벽 또는 HTTP 리다이렉션 설정과 구별됩니다.',
+    summary: '교육용 HTTPS 전용 정책에 연결을 요청해 보세요. 이 모형의 결과는 실제 OCI 보안 목록·Ubuntu 방화벽 설정과 구별됩니다.',
     steps: [
       { name: '연결 요청', detail: '사용자가 교육용 정책에 적용할 프로토콜과 포트를 선택합니다.' },
       { name: '정책 평가', detail: '선택한 연결을 교육용 허용 규칙과 대조합니다.' },
@@ -46,15 +46,15 @@ export const scenarios: Record<ScenarioId, Scenario> = {
   S03: {
     id: 'S03',
     title: '컨테이너 배포',
-    summary: 'GitHub의 소스코드가 Docker 이미지와 실행 컨테이너를 거쳐 공개 웹 서비스가 되는 흐름을 따라가세요.',
+    summary: 'Docker 이미지와 실행 컨테이너를 이용한 별도 배포 실습 모형입니다. 실제 OCI 기본 배포는 호스트 Nginx에 정적 파일을 전송합니다.',
     steps: [
       { name: 'GitHub 소스', detail: '배포에 사용할 커밋에서 소스, 잠금 파일, Dockerfile을 준비합니다.' },
       { name: 'Docker 이미지', detail: 'Docker가 소스를 빌드해 정적 파일과 Nginx 런타임을 하나의 이미지에 담습니다.' },
-      { name: '컨테이너 실행', detail: '이미지로 컨테이너를 시작하고 서비스가 지정한 PORT를 전달합니다.' },
+      { name: '컨테이너 실행', detail: '이미지로 컨테이너를 시작하고 수신 포트와 호스트 포트를 연결합니다.' },
       { name: 'Nginx 준비', detail: 'Nginx가 지정 포트에서 듣기 시작하고, 모의 /health 확인에 응답할 준비를 마칩니다.' },
-      { name: 'Railway 공개', detail: '준비 상태가 확인되면 공개 도메인의 요청을 실행 중인 컨테이너에 연결합니다.' },
+      { name: 'OCI 공개 (모형)', detail: '준비 상태와 방화벽·포트 매핑이 맞으면 공개 IP로 컨테이너에 접속할 수 있습니다.' },
     ],
-    outcome: '가상 배포가 완료되었습니다. 가상 공개 도메인이 실행 중인 컨테이너에 연결되었습니다.',
+    outcome: '가상 배포가 완료되었습니다. 가상 공개 IP가 실행 중인 컨테이너에 연결되었습니다.',
   },
 };
 
@@ -135,7 +135,7 @@ export function outcome(state: Exercise): string | undefined {
   }
   if (state.status !== 'error') return undefined;
   if (state.id === 'S01') {
-    return '가상 포트 오류. Edge의 대상 포트와 Nginx의 수신 포트가 다릅니다. 포트 일치를 선택하고 재개하세요.';
+    return '가상 포트 오류. 방화벽에서 허용한 대상 포트와 Nginx의 수신 포트가 다릅니다. 포트 일치를 선택하고 재개하세요.';
   }
   const request = policyChoices.find(({ port }) => port === state.policyPort)?.name;
   return `가상 차단. 교육용 정책의 허용 규칙은 HTTPS 443입니다. ${request} 요청을 차단했습니다. 요청을 다시 선택하거나 초기화하세요.`;
