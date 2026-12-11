@@ -14,30 +14,28 @@
 | 메뉴 | 주요 콘텐츠 |
 | --- | --- |
 | 홈 | 브랜드·학습 및 3D 체험 시작 |
-| 클라우드 기초 | IaaS·PaaS·SaaS, AWS/Railway 비교 |
+| 클라우드 기초 | IaaS·PaaS·SaaS, AWS/OCI 비교 |
 | 네트워크 | IP·DNS·PORT·Proxy·HTTP/HTTPS |
 | 컨테이너 | 가상 머신·Docker·Nginx |
 | 정보보호 | TLS·접근 제어·최소 권한·비밀정보 |
-| 배포 실습 | GitHub → 이미지 빌드 → Railway → 인터넷 |
+| 배포 실습 | GitHub → iMac 빌드 → OCI Nginx → 인터넷 |
 | 실감형 체험관 | 데이터센터 1개·6개 구역·3개 시나리오, 실제 /health |
 | 프로젝트 소개 | B3-1·AI 전문팀·기술·실제 개발 결과 |
 
 6개 구역: 서버실·네트워크실·정보보호·컨테이너·냉각·전력. 가이드 투어·자유 탐색·조감도·미니맵·장비 선택·대표 서버 분해도·가상 통신/보안/컨테이너 배포 실습을 제공한다. 가상 체험은 실제 인프라를 조작하지 않으며 실제 /health 요청은 버튼을 누를 때만 발생한다.
 
-React·TypeScript·Vite·Three.js·R3F·Drei 및 Docker·Nginx 기반 웹 서비스 1개·복제본 1개로 구성한다. 3D는 방문자 브라우저에서 렌더링하며 GPU 서버를 사용하지 않는다. 2D와 실제 서버 상태는 3D와 독립 동작한다. 로그인·DB·챗봇·유료 API·관리자·결제·VR·다중 사용자·실제 디지털 트윈은 제외한다.
+React·TypeScript·Vite·Three.js·R3F·Drei 기반 단일 웹 서비스로 구성한다. OCI VM의 Nginx로 제공하며 기존 Docker 빌드 및 로컬 재현 시험은 유지한다. 3D는 방문자 브라우저에서 렌더링하며 GPU 서버를 사용하지 않는다. 2D와 실제 서버 상태는 3D와 독립 동작한다. 로그인·DB·챗봇·유료 API·관리자·결제·VR·다중 사용자·실제 디지털 트윈은 제외한다.
 
 상세 설계와 품질 목표는 [ROADMAP.md](ROADMAP.md) 8장, 업무 분장은 [AI-TEAM.md](AI-TEAM.md)를 따른다. [3D-DESIGN.md](3D-DESIGN.md)는 공간 배치, 3D 그래픽·애니메이션, 접근성 및 성능 검증의 세부 기준이다. 8~10절의 디지털 트윈 상용화는 후속 기획으로 보존한다.
 
-### 배포 플랫폼 전환 (AWS → Railway)
+### 배포 플랫폼 전환 (AWS → OCI)
 
-원본 미션은 AWS에서 VPC, EC2, Security Group, IAM 등을 구성하도록 요구한다. AWS 무료 서비스 이용 기간이 만료되어 이번 실습은 **Railway**로 전환한다. 사용자 정의 AWS 인프라를 직접 구축하는 실습과 Railway 관리형 배포의 차이는 문서와 평가 결과에 명시한다.
-
-원본 AWS 미션 및 평가 기준은 보존한다. Railway 대체 수행은 학습자의 선택이며 코디세이 공식 평가에서 인정되는지는 별도로 확인해야 한다.
+AWS 무료 이용 기간 만료에 따른 이전 Railway 대체안을 종료하고, 2026-12-11 사용자 결정에 따라 OCI를 현행 배포 플랫폼으로 변경한다. 원본 AWS 문서와 Railway 이력을 보존한다. 코디세이 공식 평가에서 대체 인정 여부는 별도로 확인한다.
 
 | 문서 | 용도 |
 | --- | --- |
-| [MISSION-RAILWAY.md](MISSION-RAILWAY.md) | **이번 개발 기준**: Railway 전용 요구사항 및 제출 결과물 |
-| [EVALUATION-RAILWAY.md](EVALUATION-RAILWAY.md) | **이번 평가 기준**: AWS 변경 전·Railway 변경 후 17개 항목 비교, 확인 근거 및 판정 |
+| [MISSION-OCI.md](MISSION-OCI.md) | **현행 개발 기준**: OCI 요구사항 및 제출물 |
+| [EVALUATION-OCI.md](EVALUATION-OCI.md) | **현행 평가 기준**: AWS 원본 대비 OCI 17개 항목 |
 | [AI-TEAM.md](AI-TEAM.md) | **AI 전문팀 조직 V2.0**: 13개 역할, 3개 실무팀, P01~P06 및 완료 조건 |
 | [ROADMAP.md](ROADMAP.md) | **최종 수행 로드맵 V2.0**: P01~P06, 학습 40시간, 세부 작업 및 증빙·완료 기준 |
 | [3D-DESIGN.md](3D-DESIGN.md) | **3D 최종 설계**: 애니메이션·경량화·상용 라이선스 및 후속 디지털 트윈 기획 | 
@@ -49,10 +47,10 @@ React·TypeScript·Vite·Three.js·R3F·Drei 및 Docker·Nginx 기반 웹 서비
 | 항목 | 내용 |
 | --- | --- |
 | 로컬 개발 환경 | 학교 iMac OrbStack Ubuntu |
-| 배포 플랫폼 | Railway |
+| 배포 플랫폼 | OCI 무료 계층 · 오사카 |
 | 웹사이트 | AI Cloud Lab 3D V2.0 — 8개 콘텐츠·6구역·3개 시나리오 및 실제 /health |
 | 권장 구성 | React·TypeScript·Vite·Three.js·R3F·Drei, Docker·Nginx, GitHub 연동, 단일 서비스 |
-| 외부 접근 | Railway 제공 HTTPS 도메인 |
+| 외부 접근 | OCI 공인 IPv4 HTTP, HTTPS는 선택 보너스 |
 | 비용 | 계정의 실제 무료 이용 범위 확인 후 수행, 추가 유료 사용은 별도 승인 |
 | 원본 미션 | AWS / 40시간 / 필수 |
 
@@ -64,7 +62,7 @@ React·TypeScript·Vite·Three.js·R3F·Drei 및 Docker·Nginx 기반 웹 서비
 
 ### 최종 수행 로드맵
 
-[ROADMAP.md](ROADMAP.md)를 기준으로 P01 개발 준비 → P02 설계 → P03 구현 → P04 Railway 실제 배포 → P05 시험·문서화 → P06 독립 평가·종료를 수행한다. 학습 시간은 2·4·12·8·10·4시간(총 40시간)으로 배분하며 실제 개발 진행률과 구분한다. 미션 요구사항과 평가 기준은 기존 Railway 문서를 우선한다. 기획 범위는 고정하며 무료 이용과 필요한 승인 확인 전에는 실제 배포를 시작하지 않는다.
+[ROADMAP.md](ROADMAP.md)를 기준으로 P01 개발 준비 → P02 설계 → P03 구현 → P04 OCI 실제 배포 → P05 시험·문서화 → P06 독립 평가·종료를 수행한다. 학습 시간은 2·4·12·8·10·4시간(총 40시간)으로 배분하며 실제 개발 진행률과 구분한다. 미션 요구사항과 평가 기준은 OCI 문서를 우선하며 이전 Railway 계획은 이력으로 보존한다. 기획 범위는 고정하며 무료 이용과 필요한 승인 확인 전에는 실제 배포를 시작하지 않는다.
 
 기본 B3-1 완료와 V2.0 완성은 별도 판정한다. 3D 미완성으로 기본 미션 배포를 불필요하게 막지 않되 V2.0 전체 완료로 보고하지 않는다. 기존 평가 17개는 유지한다.
 
@@ -120,24 +118,20 @@ Live Cloud Monitor는 버튼을 누른 뒤 같은 주소의 `GET /health`를 한
 
 ### 현재 상태 및 배포 정보
 
-2026-12-04 기준 P01 개발 준비와 P02 설계는 각각 4/4를 완료했고 A12 독립 검토를 통과했다. P04 Railway 배포는 **BLOCKED (0/5)** 상태다. Railway 인증과 프로젝트 목록을 확인했고 P03 소스의 GitHub 반영을 승인받았다. 현재 무료 이용 범위와 전용 프로젝트 확인 또는 신규 생성 승인이 필요하다. [P04 실행 결과](ROADMAP.md#p04-실행-결과-2026-12-04-kst).
+2026-12-11 사용자 제공 OCI 콘솔 및 터미널 증빙 기준. 이전 Railway 작업 기록은 ROADMAP의 기존 이력에 보존한다.
 
 | 항목 | 상태 |
 | --- | --- |
-| Railway 미션 문서 | 작성 완료 |
-| Railway 평가 비교 문서 | 작성 완료 (17개 항목, 미평가) |
-| AI 전문팀 조직 설계 V2.0 | 작성 완료 (P02 실제 참여 M00·A12) |
-| 최종 수행 로드맵 V2.0 | P01·P02 PASS, P03 결과는 ROADMAP 16장 참조 |
-| AI Cloud Lab 3D 웹사이트 V2.0 | 8개 콘텐츠, 6개 체험 구역, 3개 실습, 실제 서버 모니터 구현 |
-| 3D 그래픽·애니메이션 | WebGL 2 탐색·조감도·장비 선택·대표 서버 분해 및 2D 복구 확인 |
-| AI Cloud Lab 3D V2.0 통합 검증 | OrbStack 컨테이너 및 iMac 실측. 모바일 실기 성능은 환경 미확보 |
-| AWS 원본 문서·평가표 | 보존 |
-| Railway 프로젝트/서비스 | 커넥터 인증 확인, B3-1 전용 프로젝트·환경·서비스 미확인 |
-| 공개 URL 및 `/health` | 배포 차단으로 미확보 |
-| 배포 소스 | 지정 GitHub 저장소의 `main`. 배포 직전에 제품 소스가 반영된 전체 SHA를 확인 |
-| 배포 Git 커밋 및 ID | 미확보 |
-| 외부 접속 검증 A/B | 공개 URL 미확보로 미실시. 로컬 접속은 위의 [로컬 실행](#로컬-실행) 참조 |
-| Railway 대체 평가 17개 | 미실시 |
-| 공식 AWS 평가의 대체 인정 | 미확인 |
+| OCI 계정/리전 | 무료 계층, 오사카 |
+| VCN 및 Compute | codyssey-vcn, codyssey-b3-1 실행 확인 |
+| 서버 | AMD E2.1.Micro, Ubuntu 24.04.5, 1GB RAM |
+| SSH/Nginx | 접속 및 Nginx 1.24.0 active, localhost HTTP 200 확인 |
+| HTTP 80 | OCI 및 Ubuntu 수신 허용 확인, 서버 내부 공인 IP curl 200 확인 |
+| SSH 22 | 전체 공개 상태, 승인된 관리 IP 제한 및 재접속 검증 필요 |
+| 실제 외부 접속 및 제품 URL | 미검증, 배포 후 기록 |
+| 제품 배포 및 /health | 미실시/미검증 |
+| P01~P03 기존 증빙 | 플랫폼 독립적인 증빙 재사용, OCI 변경 영향 범위만 재검증 |
+| OCI 평가 17개 및 공식 인정 | 미평가 / 미확인 |
+| 실제 비용 | 확인 필요; 유료 전환 금지 |
 
-실제 배포 후 URL, 검증 방식(A: 브라우저 / B: /health), 검증 시각, 배포 커밋, 증빙 이미지 및 자원 정리 상태를 기록한다. 증빙 없이 완료 또는 PASS를 선언하지 않는다.
+제품 배포 커밋·URL·A/B 검증 시각·증빙·정리 결과를 기록하고 독립 평가 전 PASS를 선언하지 않는다. 이전 Railway 기준은 [MISSION-RAILWAY.md](MISSION-RAILWAY.md) 및 [EVALUATION-RAILWAY.md](EVALUATION-RAILWAY.md)에 보존한다.
