@@ -31,7 +31,7 @@ OCI의 VCN, 서브넷, 인터넷 게이트웨이, 경로 테이블, 컴퓨트, �
 기존 codyssey-b3-1 (VM.Standard.E2.1.Micro, AMD x86_64, 1GB RAM, Ubuntu 24.04.5 LTS, Nginx 1.24.0)을 재사용한다. iMac OrbStack에서 npm ci, 검사·빌드·시험을 수행하고 dist를 SSH/SCP 또는 rsync로 전달한다. 서버에서 Nginx 정적 파일과 SPA 경로, GET /health → HTTP 200, text/plain, OK를 구성한다. 기존 Dockerfile 및 로컬 Docker 검증은 유지하며 서버의 Docker 실행은 보너스 재현 또는 기존 요구 충족에 필요한 경우만 별도 확인한다. 1GB 서버에서 무거운 빌드를 수행하지 않는다. 배포 전 기존 파일·설정을 보존하고 nginx -t 후 reload 및 실패 시 롤백한다.
 
 ### F03 접근 제어
-OCI 보안 목록과 Ubuntu iptables 모두 확인한다. HTTP TCP 80은 공개, SSH TCP 22는 승인된 관리자 출발지 IP/CIDR만 허용한다. 현재 SSH 소스가 0.0.0.0/0이므로 미충족이며, 관리자 실제 IP 확인과 신규 연결 시험을 거쳐 안전하게 제한한다. HTTPS 443은 인증서 구성 시 허용한다. 불필요한 포트, DB, 전체 포트 공개 금지.
+OCI 보안 목록·NSG와 Ubuntu iptables를 모두 확인한다. HTTP TCP 80은 공개, SSH TCP 22는 승인된 관리자 출발지 IP/CIDR만 허용한다. 관리자 출발지에서의 신규 접속과 허용 범위 밖에서의 차단을 시험한다. HTTPS 443은 인증서 구성 시 허용한다. 불필요한 포트, DB, 전체 포트 공개 금지. 현재 적용 상태와 판정은 [OCI 평가표](EVALUATION-OCI.md)를 따른다.
 
 ### F04 최소 권한
 OCI IAM 사용자/그룹 또는 역할에 필요한 범위의 권한만 부여한다. 실제 IAM 실습 전 완료 선언 금지. SSH 개인키, API 서명키, 토큰은 로컬 보호 경로에 보관하고 공개 저장소·로그·채팅에 포함하지 않는다. 기존 MCP 관리자 승인 정책 유지.

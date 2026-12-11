@@ -1,6 +1,6 @@
 # B3-1 OCI 평가 체크리스트 — AWS 원본 대비
 
-AWS 원본 [EVALUATION.md](EVALUATION.md) 및 이전 Railway 평가를 보존한다. 현행 기준은 [MISSION-OCI.md](MISSION-OCI.md). 17개 평가 번호·영역 유지. 실제 증빙으로 PASS/FAIL/BLOCKED를 판정하며 공식 AWS 평가 인정은 별도다. 2026-12-11 10:39:57(KST) 구현 작업과 분리된 A12가 배포 후 외부 응답을 다시 확인했다. **14 PASS · 2 FAIL · 1 BLOCKED**. 구조·개념 설명은 실제 OCI 운영 확인과 각각 판정한다. 근거는 [구성도](docs/architecture.pdf), [외부 증빙](README.md#현재-상태-및-배포-정보), [장애 보고서](docs/troubleshooting.md), [정리 체크리스트](docs/cleanup-checklist.md)에 있다.
+AWS 원본 [EVALUATION.md](EVALUATION.md) 및 이전 Railway 평가를 보존한다. 현행 기준은 [MISSION-OCI.md](MISSION-OCI.md). 17개 평가 번호·영역 유지. 실제 증빙으로 PASS/FAIL/BLOCKED를 판정하며 공식 AWS 평가 인정은 별도다. 2026-12-11 10:39:57 KST A12 독립 평가 결과는 14 PASS · 2 FAIL · 1 BLOCKED였다. 같은 날 15:54:12 KST Ubuntu SSH 제한 확인을 반영한 현재 집계는 **14 PASS · 1 FAIL · 2 BLOCKED**다. 근거는 [구성도](docs/architecture.pdf), [외부 증빙](README.md#현재-상태-및-배포-정보), [장애 보고서](docs/troubleshooting.md), [정리 체크리스트](docs/cleanup-checklist.md)에 있다.
 
 ## 1. 기능 동작 검증 (5개)
 
@@ -8,7 +8,7 @@ AWS 원본 [EVALUATION.md](EVALUATION.md) 및 이전 Railway 평가를 보존한
 | --- | --- | --- | --- | --- |
 | 1-1 | VPC, Public Subnet, Internet Gateway, Route Table(0.0.0.0/0 → IGW)이 구성되어 있는가? | VCN·퍼블릭 서브넷·IGW·기본 경로 구성 확인 | VM 아웃바운드 HTTPS 200 확인. OCI 콘솔의 연결된 경로표·IGW 확인 대기 | BLOCKED |
 | 1-2 | EC2에 SSH로 접속 가능하며, 웹 서버가 실행 중인가? | OCI Compute에 SSH 접속, Nginx 실행 및 응답 확인 | 등록된 SSH 지문으로 실 VM 연결, Nginx active 및 루프백 홈 200 확인 | PASS |
-| 1-3 | 보안 그룹 인바운드가 “필요 포트만” 허용하며, SSH(22)가 특정 IP로 제한되어 있는가? | OCI 보안 목록/NSG 및 Ubuntu 방화벽에서 필요한 포트만 허용하고 SSH를 지정 IP로 제한 | 2026-12-11 13:18:06 KST 운영 VM의 SSH 22 전체 IPv4 허용 재확인. 적용 OCI 규칙과 학교 밖 관리 출발지 확인 대기 | FAIL |
+| 1-3 | 보안 그룹 인바운드가 “필요 포트만” 허용하며, SSH(22)가 특정 IP로 제한되어 있는가? | OCI 보안 목록/NSG 및 Ubuntu 방화벽에서 필요한 포트만 허용하고 SSH를 지정 IP로 제한 | Ubuntu TCP 22를 승인된 `/32`로 제한·영구 저장하고 신규 SSH와 공개 HTTP 정상 확인. OCI 적용 규칙 및 허용 범위 밖 차단 확인 대기 | BLOCKED |
 | 1-4 | 외부 접속이 아래 방식 중 1개로 검증되는가? (제출자가 선택한 방식으로 확인)<br>(A) 브라우저 `http://<퍼블릭IP>` 접속 시 페이지 정상 로딩<br>(B) `GET /health` 호출 시 200 및 고정 응답 확인 | 실제 AI Cloud Lab 3D 외부 A/B 접속 검증 | 외부 홈 제품 제목 및 HTTP 200, /health HTTP 200과 `OK` 2바이트 확인 | PASS |
 | 1-5 | 리소스 정리 체크리스트에서 최소 5종(EC2/EBS/EIP/IGW/VPC) 정리 완료를 확인할 수 있는가? | 최소 5종 대응 자원 정리 확인 | 체크리스트와 운영 유지 결정 완료. 운영 VM 및 연결 자원은 사용자 지시에 따라 유지 중이며 5종 삭제·반환 요건은 미충족 | FAIL |
 
@@ -39,11 +39,11 @@ AWS 원본 [EVALUATION.md](EVALUATION.md) 및 이전 Railway 평가를 보존한
 | 4-3 | 트래픽이 늘어 “인스턴스를 2대로 늘려야” 한다면, 현재 구조에서 무엇이 병목이며 어떤 구성요소(ALB 등)를 추가할지 설명할 수 있는가? | 2대 확장 시 병목과 OCI Load Balancer 등 구성 설명 | 장애 보고서에 단일 VM/NIC 병목과 두 백엔드·로드 밸런서·헬스 체크 설명 | PASS |
 | 4-4 | Billing에 예상치 못한 비용이 찍혔다면, 어떤 리소스부터 의심하고 어떻게 추적/정리할지 설명할 수 있는가? | 예상치 못한 OCI 비용의 추적·정리 방법 설명 | 정리 체크리스트에 비용 필터와 실제 자원 대조 방법 기재. 실청구 확인은 별도 | PASS |
 
-기존 제출물 4개 및 선택 보너스 2개 유지. 기본 미션과 V2.0 완료는 별도로 판단한다. 실제 제품 공개 검증은 완료했다. SSH 제한, IAM 최소 권한, 계정 전체 사용량과 비용 및 모바일 실측은 후속 확인 대상이다.
+기존 제출물 4개 및 선택 보너스 2개 유지. 기본 미션과 V2.0 완료는 별도로 판단한다. 실제 제품 공개 검증은 완료했다. OCI 보안 규칙, IAM 최소 권한, 계정 전체 사용량과 비용 및 모바일 실측은 후속 확인 대상이다.
 
 ## 2026-12-11 AI 사전평가 대조
 
-사용자가 공유한 13:12:33 KST 사전평가는 14/16 통과(88%)로 집계했다. 현행 17개 항목에 맞춰 M00이 아래 차이를 확인했다. 위 A12 판정은 14 PASS · 2 FAIL · 1 BLOCKED다.
+사용자가 공유한 13:12:33 KST 사전평가는 14/16 통과(88%)로 집계했다. M00이 현행 17개 항목에 맞춰 당시 판정과 근거의 차이를 확인했다.
 
 | 사전평가 | 현행 번호 | 판정과 근거 |
 | --- | --- | --- |
