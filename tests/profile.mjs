@@ -3,19 +3,24 @@ import { chromium, devices } from '@playwright/test'
 const origin = process.env.P03_TEST_URL ?? 'http://127.0.0.1:4173'
 const hardware = process.env.P03_HARDWARE === '1'
 const mobile = process.env.P03_PROFILE_MOBILE === '1'
+const cdpEndpoint = process.env.P03_PROFILE_CDP_URL
 const quality = process.env.P03_PROFILE_QUALITY ?? (mobile ? '저품질' : '표준')
 const seconds = 30
 const desktop = { viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 }
 const { defaultBrowserType: _kind, ...phone } = devices['Pixel 7']
 
-const browser = await chromium.launch({
-  executablePath: process.env.P03_CHROMIUM,
-  args: hardware ? ['--enable-gpu'] : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
-})
+const browser = cdpEndpoint
+  ? await chromium.connectOverCDP(cdpEndpoint, { noDefaults: true, timeout: 10_000 })
+  : await chromium.launch({
+    executablePath: process.env.P03_CHROMIUM,
+    args: hardware ? ['--enable-gpu'] : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+  })
+let page
 
 try {
-  const context = await browser.newContext(mobile ? phone : desktop)
-  const page = await context.newPage()
+  const context = cdpEndpoint ? browser.contexts()[0] : await browser.newContext(mobile ? phone : desktop)
+  page = await context.newPage()
+  if (cdpEndpoint) await page.bringToFront()
   await page.goto(origin + '/#demo', { waitUntil: 'load' })
   const initial = await page.evaluate(() => ({
     navigation: performance.getEntriesByType('navigation')[0].toJSON(),
@@ -37,6 +42,7 @@ try {
       canvas: [canvas.width, canvas.height],
       viewport: [innerWidth, innerHeight],
       dpr: devicePixelRatio,
+      userAgent: navigator.userAgent,
     }
   })
   const all = await page.evaluate(() => performance.getEntriesByType('resource').map(entry => entry.toJSON()))
@@ -114,7 +120,8 @@ try {
   await page.getByRole('button', { name: '3D 체험 종료', exact: true }).click()
   await stage.waitFor({ state: 'detached' })
   console.log(JSON.stringify({
-    origin, browser: browser.version(), hardwareRequested: hardware, emulatedMobile: mobile, graphics, quality,
+    origin, browser: browser.version(), attachedBrowser: Boolean(cdpEndpoint),
+    hardwareRequested: !cdpEndpoint && hardware, emulatedMobile: !cdpEndpoint && mobile, graphics, quality,
     initialReadyMs: Math.round(initial.navigation.domContentLoadedEventEnd),
     initialBodyBytes: initial.navigation.encodedBodySize + sumBytes(initial.assets),
     initial3DRequests: initial.assets.filter(asset => /(?:Experience|three)-[\w-]+\./.test(asset.name)).length,
@@ -129,5 +136,9 @@ try {
     maxDrawCalls: Math.max(...frames.map(frame => frame.drawCalls)),
   }, null, 2))
 } finally {
-  await browser.close()
+  try {
+    if (cdpEndpoint) await page?.close()
+  } finally {
+    await browser.close()
+  }
 }

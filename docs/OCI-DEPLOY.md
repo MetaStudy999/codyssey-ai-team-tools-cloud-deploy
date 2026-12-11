@@ -22,3 +22,17 @@ bash scripts/deploy-oci.sh 'OCI_PUBLIC_IP' "$HOME/.ssh/oci-b3-1.key"
 
 ## 완료 증빙
 실제 제품 화면, 외부 /health HTTP 200 및 OK, 커밋, 검증 시각, 무료 사용량, 보안 설정과 제출물 4개, 독립 평가 17개는 기존 기준에 기록한다. 스크립트 자체가 실제 배포의 증빙은 아니다. 기존 Dockerfile과 컨테이너 시험은 보존한다.
+
+### 실제 Android Chrome에서 3D 성능 확인 (P05-02)
+
+USB 디버깅을 승인한 Android 기기에서 Chrome을 열고, 기기를 연결한 동일한 호스트에서 실행한다. 기기의 화면을 켠 상태로 둔다. 프로파일은 휴대폰의 Chrome에 측정 탭 하나를 열고, 3D 저품질에서 약 30초 동안 자유 이동과 S01을 실행한 뒤 해당 탭을 닫는다. [Chrome USB 원격 디버깅](https://developer.chrome.com/docs/devtools/remote-debugging#debug-manually-through-android-debug-bridge-adb)
+
+```bash
+adb devices -l
+adb forward --no-rebind tcp:19222 localabstract:chrome_devtools_remote
+P03_TEST_URL=http://129.225.173.242 P03_PROFILE_MOBILE=1 \
+  P03_PROFILE_CDP_URL=http://127.0.0.1:19222 node tests/profile.mjs
+adb forward --remove tcp:19222
+```
+
+시험 시각, 배포 커밋, 기기 모델, 브라우저, 그래픽 렌더러, 뷰포트, DPR, 평균 FPS와 p95 프레임 시간을 기록한다. CDP 연결 여부와 함께 연결된 기기가 실제 모바일인지, 렌더러가 기기의 GPU인지 확인한다.

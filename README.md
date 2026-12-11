@@ -73,7 +73,7 @@ AWS 무료 이용 기간 만료에 따른 이전 Railway 대체안을 종료하�
 | 아키텍처 다이어그램 | [OCI 구성도](docs/architecture.pdf) | 작성 완료, 콘솔 확인 대기 항목 표시 |
 | 외부 접속 증빙 | [운영 제품 화면](docs/screenshots/oci-live-product.jpg), [운영 3D 화면](docs/screenshots/oci-live-3d.jpg), [운영 상태 확인](docs/screenshots/oci-live-health.jpg) | 외부 A/B 접속 확인 완료 |
 | 장애 해결 보고서 | [트러블슈팅 보고서](docs/troubleshooting.md) | 작성 완료 |
-| 리소스 정리 | [정리 체크리스트](docs/cleanup-checklist.md) | 작성 완료, 사용자 지시에 따라 운영 자원 유지 |
+| 리소스 정리 | [정리 체크리스트](docs/cleanup-checklist.md) | 체크리스트 및 운영 유지 결정 완료. 1-5의 삭제·반환 기준은 미충족 |
 
 ### 발표 자료 (연구 발표 및 상세 평가)
 
@@ -502,7 +502,7 @@ Live Cloud Monitor는 버튼을 누른 뒤 같은 주소의 `GET /health`를 한
 | VCN 및 Compute | `codyssey-vcn` 사용자 제공 기록, `codyssey-b3-1` SSH 및 VM 메타데이터 확인 |
 | 서버 | AMD E2.1.Micro · Ubuntu 24.04.5 LTS · RAM 952 MiB |
 | SSH와 HTTP 80 | SSH 성공, Nginx 1.24.0 active와 Ubuntu TCP 80 허용 확인 |
-| SSH 22 | Ubuntu TCP 22 전체 IPv4 허용 상태 확인. 승인된 관리 IP 제한 및 재접속 검증 대기 |
+| SSH 22 | 2026-12-11 13:18:06 KST에 등록된 관리 키의 접속 성공과 Ubuntu TCP 22 전체 IPv4 허용을 재확인. 학교 밖 접속의 출발지 확인 후 관리 IP 제한 및 재접속 검증 |
 | 외부 A/B | [AI Cloud Lab 3D](http://129.225.173.242/) 홈 HTTP 200, [/health](http://129.225.173.242/health) HTTP 200 및 정확히 2바이트 `OK`. 2026-12-11 10:39:41 KST 배포 및 10:39:57 KST A12 독립 확인 |
 | 운영 배포 커밋 | `8250908e9aad66d67367b3fac1975a6159ea3544` |
 | 로컬 제품 | 로컬 Ubuntu Nginx에서 홈 HTTP 200, /health HTTP 200 및 본문 `OK` 2바이트. Playwright 18건 통과 |

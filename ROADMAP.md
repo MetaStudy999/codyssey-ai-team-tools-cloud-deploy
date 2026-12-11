@@ -138,10 +138,10 @@
 담당: A09 · A10 · A11 / 지원: A07
 
 - [x] P05-01. 실제 외부 접속 통합 시험(A: 브라우저 또는 B: /health 중 최소 1개). **PASS** · 외부 Chromium 제품 홈과 실제 /health 200·`OK` 확인.
-- [ ] P05-02. Playwright 실제 2D/3D 화면·상호작용 캡처, FPS·전송량·모바일/2D 대체·자원 해제 확인 및 증빙. **BLOCKED** · 운영 Playwright 18건 통과와 화면 캡처 완료. 실제 모바일 30 FPS 실측 대기.
+- [ ] P05-02. Playwright 실제 2D/3D 화면·상호작용 캡처, FPS·전송량·모바일/2D 대체·자원 해제 확인 및 증빙. **BLOCKED** · 운영 Playwright 18건과 화면 캡처 완료. [실제 모바일 연결용 측정 방법](docs/OCI-DEPLOY.md#실제-android-chrome에서-3d-성능-확인-p05-02) 준비 후 기기 연결 및 30 FPS 실측 대기.
 - [x] P05-03. 실제 또는 안전하게 통제된 장애 재현·가설·검증·조치·결과·재발 방지 기록. **PASS** · [장애 해결 보고서](docs/troubleshooting.md).
 - [x] P05-04. 필수 제출물 4개 완성 및 평가 항목별 근거 연결. **PASS** · 실제 외부 접속 화면 및 링크, 구성도, 장애 보고서 및 자원 정리 체크리스트.
-- [ ] P05-05. 증빙 보존 후 승인된 실습 자원 정리 및 Usage/Billing 확인. **FAIL** · 사용자 지시에 따라 운영 자원 유지. 실비용 확인 대기.
+- [ ] P05-05. 증빙 보존 후 승인된 실습 자원 정리 및 Usage/Billing 확인. **FAIL** · 자원별 체크리스트와 운영 유지 결정 완료. 사용자 지시에 따라 운영 자원을 보존하며 삭제·반환 기준과 실비용 확인은 미충족.
 
 완료 조건: 실제 접속·장애·비용 증빙 및 필수 제출물 4개를 확보한다. 접속 증빙을 확보하기 전에 서비스를 삭제하지 않는다. 종료 후 README의 URL 상태를 갱신한다. 평가를 위해 배포를 유지해야 할 경우 비용과 유지 기간의 별도 승인을 받으며 최종 정리 전에는 전체 완료로 처리하지 않는다.
 
@@ -614,6 +614,10 @@ P01 2시간(5%), P02 4시간(10%), P03 12시간(30%), P04 8시간(20%), P05 10�
 - **SSH 변경 준비.** `sshd -T` 기본 설정에서 공개키 인증이 활성이고 비밀번호·키보드 대화형 인증이 비활성임을 확인했다. 영구 저장된 IPv4·IPv6 방화벽 파일은 각각 `iptables-restore --test`, `ip6tables-restore --test`를 통과했다. 규칙 적용은 학교 외 접속의 출발지 확인 대기다.
 - **P05, P06 산출물.** [아키텍처 PDF](docs/architecture.pdf), [README 외부 접속 항목](README.md#현재-상태-및-배포-정보), [운영 홈](docs/screenshots/oci-live-product.jpg), [운영 3D](docs/screenshots/oci-live-3d.jpg), [운영 상태 확인](docs/screenshots/oci-live-health.jpg), [장애 해결 보고서](docs/troubleshooting.md), [정리 체크리스트](docs/cleanup-checklist.md), [OCI 평가표](EVALUATION-OCI.md), [배포 절차](docs/OCI-DEPLOY.md).
 - **남은 확인.** 루트 외 저장소 사용 여부와 체험 크레딧 잔액은 계정 전체 운영 증빙으로 남아 있다. 스토리지 → 블록 스토리지에서 각 컴파트먼트의 볼륨 크기를 대조하고, 비용 분석은 배포 이후의 사용량이 반영된 시점에 다시 확인한다. SSH 접근 제한은 관리 출발지와 안전한 재접속 수단을 확인한 뒤 수행한다. [OCI 볼륨 목록 안내](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/listingvolumes.htm)
+- **P05-05, P06-01·02 사전평가 대조.** M00(A04·A10·A11 업무)은 2026-12-11 13:12:33 KST 사전평가(14/16 통과)를 기존 17개 항목에 대조했다. P05-05는 운영 자원 유지에 따라 FAIL이다. P06-01은 OCI 연결 경로표·IGW, 승인된 관리 출발지와 SSH 변경·재접속, IAM·실사용 비용 확인이 남아 BLOCKED다. 13:13:58 KST에 외부 `curl`로 홈 HTTP 200과 `/health` HTTP 200·`text/plain`·본문 `4f 4b`를 재확인했다. [OCI 평가표](EVALUATION-OCI.md#2026-12-11-ai-사전평가-대조), [SSH 검증 절차](docs/troubleshooting.md#ssh-접근-제한-검증-절차), [정리 체크리스트](docs/cleanup-checklist.md)에 근거와 후속 확인을 기록했다. 이번 점검에서 추가 독립 A12 평가는 실시하지 않았다.
+- **P05-05 운영 유지 결정.** 사용자는 1-5의 자원별 처리 상태를 정리하고 운영 자원을 계속 유지하도록 지정했다. M00(A09·A11 업무)은 [정리 체크리스트](docs/cleanup-checklist.md), [README](README.md#필수-제출-결과물), [평가표](EVALUATION-OCI.md)의 기록을 갱신했다. 5종 실제 삭제·반환 기준은 미충족이므로 P05-05와 평가 1-5는 FAIL이다.
+- **P01-04, P04-04, P06-01 후속 점검.** M00(A04·A07·A09·A10 업무)은 13:17:07 KST에 공개 홈과 `/health` HTTP 200, 본문 `OK` 2바이트 및 외부 TCP 22 연결 수립을 확인했다. 13:18:06 KST에 등록된 SSH 호스트 지문, Nginx active, 기존 배포 SHA, Ubuntu TCP 22 전체 허용 및 TCP 80 허용을 재확인했다. 사용자는 학교 안팎의 관리 접속을 모두 유지하도록 지정했다. 최근 SSH 로그에서 iMac의 출발지만 확인되어 학교 밖의 새 접속 확인을 요청했다. 인증된 OCI 콘솔·CLI 세션이 없어 경로표·IGW, 적용 보안 규칙, IAM 및 실제 비용 확인은 BLOCKED다. [장애 해결 보고서](docs/troubleshooting.md#ssh-접근-제한-검증-절차)
+- **P03-05, P05-02 실제 모바일 측정 준비.** M00(A10 업무)은 [기존 프로파일러](tests/profile.mjs)에 Android Chrome CDP 연결을 추가했다. 운영 산출물의 로컬 복사본을 Chromium 156에서 실행하고 연결 모드 30.3초와 기존 Pixel 7 에뮬레이션 30.2초의 WebGL 2 프레임 기록을 확인했다. 연결 모드에서 측정 탭만 닫히고 기존 탭과 브라우저가 유지됐다. iMac에서 연결된 휴대폰이 확인되지 않아 실제 모바일 30 FPS 판정은 BLOCKED다. 기존 독립 A12 판정을 재사용했다. [실측 실행 방법](docs/OCI-DEPLOY.md#실제-android-chrome에서-3d-성능-확인-p05-02)
 
 
 2026-12-04 P01~P04 작업 기록. 판정은 현재 확인한 증빙을 근거로 한다.
