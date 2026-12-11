@@ -91,10 +91,10 @@
 
 담당: M00 · A01 · A08 · A09
 
-- [x] P01-01. GitHub 및 로컬 최신 상태 동기화. 기존 작업·커밋 보호, 충돌 시 강제 덮어쓰기 금지.
+- [x] P01-01. GitHub 및 로컬 최신 상태 동기화. **PASS** · 기존 로컬 변경을 보존하고 `main`을 `dd88e82`까지 갱신. [동기화 기록](#p01-01-git-동기화-2026-12-11-kst).
 - [x] P01-02. 미션·평가·조직·로드맵 문서 확인.
 - [x] P01-03. Codex 작업자, Node.js 24 권장 환경, React/R3F/Three.js/Drei/Vite 호환성, Docker/Nginx/Playwright·WebGL 2 가용성 확인.
-- [ ] P01-04. OCI 로그인·실제 무료 이용 범위, 사용량 및 비용 조건 확인. **BLOCKED** · SSH와 VM은 확인. 계정의 홈 리전·무료 할당·청구 확인 대기.
+- [ ] P01-04. OCI 로그인·실제 무료 이용 범위, 사용량 및 비용 조건 확인. **BLOCKED** · SSH, 무료 계층·체험 상태, 오사카 홈 리전 및 배포 대상 VM·부트 볼륨의 Always Free 확인. 루트 외 저장소 사용량과 체험 크레딧 잔액 확인 대기.
 
 완료 조건: 로컬·GitHub 일치와 실행 환경·비용 조건 확인. 무료 이용 또는 인증에 차단이 있는 경우 P01 전체를 PASS로 처리하지 않고 가능한 로컬 설계·구현은 진행하되 P04 배포는 BLOCKED로 유지한다.
 
@@ -125,11 +125,11 @@
 
 담당: A03 · A04 · A07 · A09 / 지원: A08 · A10
 
-- [ ] P04-01. 기존 VM·Nginx·SSH·OCI 무료 범위 확인. **BLOCKED** · OCI 콘솔의 무료 사용 범위 확인 대기.
-- [ ] P04-02. 승인된 main 정적 빌드 산출물 백업·전송·적용. **BLOCKED** · 배포 선행 조건 대기.
-- [ ] P04-03. 프로덕션 Nginx 설정 검사·reload·로그 및 복구 확인. **BLOCKED** · 제품 설정 적용 대기.
-- [ ] P04-04. 공개 IP·TCP 80 및 실제 /health 확인. **FAIL** · 현재 기본 홈 HTTP 200, /health HTTP 404.
-- [ ] P04-05. 제품 외부 접속과 공개 URL·배포 SHA·검증 시각 확인. **BLOCKED** · 제품 배포 후 확인.
+- [x] P04-01. 기존 VM·Nginx·SSH·OCI 무료 범위 확인. **PASS** · 기존 VM·부트 볼륨 상시 무료, SSH와 Nginx 정상 확인.
+- [x] P04-02. 승인된 main 정적 빌드 산출물 백업·전송·적용. **PASS** · 기존 사이트 백업 및 검증 빌드 배포.
+- [x] P04-03. 프로덕션 Nginx 설정 검사·reload·로그 및 복구 확인. **PASS** · 운영 설정 검사 및 reload 정상. 이전 사이트 백업 및 모의 롤백 검증.
+- [x] P04-04. 공개 IP·TCP 80 및 실제 /health 확인. **PASS** · 공개 홈 HTTP 200, /health HTTP 200·`OK` 2바이트.
+- [x] P04-05. 제품 외부 접속과 공개 URL·배포 SHA·검증 시각 확인. **PASS** · 2026-12-11 10:39:41 KST에 검증 완료, [외부 접속 기록](README.md#현재-상태-및-배포-정보).
 
 완료 조건은 실제 인터넷의 공개 HTTP에서 제품 페이지와 /health 정상 응답 확인이다. 무료 범위를 확인할 수 없거나 초과하면 배포를 차단한다. HTTPS는 선택 보너스다.
 
@@ -137,10 +137,10 @@
 
 담당: A09 · A10 · A11 / 지원: A07
 
-- [ ] P05-01. 실제 외부 접속 통합 시험(A: 브라우저 또는 B: /health 중 최소 1개). **FAIL** · 현재 외부에서는 기본 페이지와 /health 404.
-- [ ] P05-02. Playwright 실제 2D/3D 화면·상호작용 캡처, FPS·전송량·모바일/2D 대체·자원 해제 확인 및 증빙. **BLOCKED** · 실제 제품 공개와 모바일 실기 증빙 대기.
+- [x] P05-01. 실제 외부 접속 통합 시험(A: 브라우저 또는 B: /health 중 최소 1개). **PASS** · 외부 Chromium 제품 홈과 실제 /health 200·`OK` 확인.
+- [ ] P05-02. Playwright 실제 2D/3D 화면·상호작용 캡처, FPS·전송량·모바일/2D 대체·자원 해제 확인 및 증빙. **BLOCKED** · 운영 Playwright 18건 통과와 화면 캡처 완료. 실제 모바일 30 FPS 실측 대기.
 - [x] P05-03. 실제 또는 안전하게 통제된 장애 재현·가설·검증·조치·결과·재발 방지 기록. **PASS** · [장애 해결 보고서](docs/troubleshooting.md).
-- [ ] P05-04. 필수 제출물 4개 완성 및 평가 항목별 근거 연결. **BLOCKED** · 실제 외부 제품 접속 증빙 대기.
+- [x] P05-04. 필수 제출물 4개 완성 및 평가 항목별 근거 연결. **PASS** · 실제 외부 접속 화면 및 링크, 구성도, 장애 보고서 및 자원 정리 체크리스트.
 - [ ] P05-05. 증빙 보존 후 승인된 실습 자원 정리 및 Usage/Billing 확인. **FAIL** · 사용자 지시에 따라 운영 자원 유지. 실비용 확인 대기.
 
 완료 조건: 실제 접속·장애·비용 증빙 및 필수 제출물 4개를 확보한다. 접속 증빙을 확보하기 전에 서비스를 삭제하지 않는다. 종료 후 README의 URL 상태를 갱신한다. 평가를 위해 배포를 유지해야 할 경우 비용과 유지 기간의 별도 승인을 받으며 최종 정리 전에는 전체 완료로 처리하지 않는다.
@@ -149,10 +149,10 @@
 
 담당: M00 · A12 / 지원: A08
 
-- [ ] P06-01. 필수 기능 6개 영역 충족 여부 확인. **BLOCKED** · 실제 OCI 경로·IAM·비용 상태와 공개 제품 증빙 대기.
-- [x] P06-02. OCI 평가 항목 17개 독립 판정. **PASS** · A12가 현재 증빙 기준으로 12 PASS · 3 FAIL · 2 BLOCKED 판정.
-- [ ] P06-03. 필수 제출 결과물 4개 확인. **BLOCKED** · 실제 제품의 외부 접속 제출물 대기.
-- [ ] P06-04. GitHub·로컬·운영 최종 일치 확인. **BLOCKED** · 실제 운영 릴리스의 SHA 미확인.
+- [ ] P06-01. 필수 기능 6개 영역 충족 여부 확인. **BLOCKED** · OCI 경로표·SSH 제한·IAM·계정 전체 비용 확인 대기.
+- [x] P06-02. OCI 평가 항목 17개 독립 판정. **PASS** · A12가 배포 후 14 PASS · 2 FAIL · 1 BLOCKED로 갱신.
+- [x] P06-03. 필수 제출 결과물 4개 확인. **PASS** · 구성도, 공개 제품·상태 경로 증빙, 장애 보고서, 자원 정리 체크리스트.
+- [x] P06-04. GitHub와 로컬 main 커밋 일치 확인. **PASS** · 제품의 운영 배포 SHA 확인은 P04-05에 기록한다.
 - [ ] P06-05. B3-1 OCI 미션 및 AI Cloud Lab 3D V2.0의 최종 종료. **BLOCKED** · 두 목표의 필수 증빙 미충족. 공식 AWS 대체 인정 별도 확인.
 
 완료 조건: A12 독립 평가 및 M00 완료 판단. 이미 확보한 증빙을 우선 사용하고 실패하거나 변경된 부분만 필요한 만큼 재검증한다. 공식 AWS 평가 대체 인정 여부는 별개로 보고한다.
@@ -582,26 +582,38 @@ P01 2시간(5%), P02 4시간(10%), P03 12시간(30%), P04 8시간(20%), P05 10�
 
 ## 16. 실제 진행 현황 기록
 
+### P01-01 Git 동기화 (2026-12-11 KST)
+
+- **PASS** · M00(A08 업무)이 원격 `main`의 문서 커밋 3개를 가져와 `8250908`에서 `dd88e82`로 fast-forward했다. 원격 변경 파일은 `README.md`와 `docs/presentations/README.md`다. 기존 로컬 파일 9개를 동기화 전 사본과 대조했고, `README.md`는 양쪽 변경이 반영된 결과와 대조했다. 동기화 결과를 `ROADMAP.md`에 기록했다. M00이 커밋과 파일을 확인했으며 이번 동기화에 대한 A12 독립 검증은 미실시했다. 동기화 차단 사항 및 필요한 사용자 조치는 없다. [GitHub 커밋 `dd88e82`](https://github.com/MetaStudy999/codyssey-ai-team-tools-cloud-deploy/commit/dd88e8278c11ebd77cb4e7bdce7fbbd298f67284)
+
 ### OCI 전환 실행 결과 (2026-12-11 KST)
 
 개발과 운영 준비는 M00이 필요한 A01~A11 업무를 수행했다. 별도 A12 실행기가 OCI 설계, 제출 문서, 시험 출력과 실제 캡처를 읽기 전용으로 검토했다. 과거 Railway 실행표는 이력으로 보존한다.
 
 | 단계 | 세부 작업 PASS | 단계 판정 | 실제 근거와 남은 조건 |
 | --- | ---: | --- | --- |
-| P01 | 3/4 (75%) | BLOCKED | P01-01~03 PASS. GitHub main/PR과 기존 로컬 변경, Node 24.23.0·npm 11.21.3·Git·SSH·Playwright Chromium·OrbStack Docker를 확인. P01-04는 사용자 확인 Free와 기존 VM 근거 확보, OCI 계정 전체 한도·사용량·실청구 및 홈 리전 확인 대기 |
+| P01 | 3/4 (75%) | BLOCKED | P01-01~03 PASS. GitHub main/PR과 기존 로컬 변경, Node 24.23.0·npm 11.21.3·Git·SSH·Playwright Chromium·OrbStack Docker를 확인. P01-04는 무료 계층·체험 상태, 오사카 홈 리전, 기존 VM·부트 볼륨 Always Free, 루트 저장소 47 GB 및 비용 분석에 표시된 서비스 비용 없음 확인. 루트 외 저장소 사용량과 체험 크레딧 잔액 확인 대기 |
 | P02 | 4/4 (100%) | PASS | P02-01~04 A12 독립 설계 검토 PASS. OCI 공개 HTTP, Nginx VM, 교육용 Docker/S02·S03 분리, 보안 설계, AWS 대응을 확인 |
 | P03 | 4/5 (80%) | BLOCKED | P03-01~04 PASS. 콘텐츠 8개·6구역·3개 시나리오, Vite 및 OrbStack `linux/amd64` Docker 빌드/실행, 로컬 Ubuntu Nginx /health 계약 확인. P03-05는 Playwright 18/18 통과, WebGL 2 지원 실제 모바일에서 30초·30 FPS 확인 대기 |
-| P04 | 0/5 (0%) | BLOCKED | P04-01·02·03·05 차단, P04-04 FAIL. 기존 SSH/VM 및 Nginx 확인. 외부 홈은 기본 사이트, /health 404. OCI 무료 이용 범위 확인 후 정적 릴리스 적용 가능 |
-| P05 | 1/5 (20%) | BLOCKED | P05-03 PASS. P05-01·05 FAIL. P05-02·04는 실제 외부 제품 캡처와 실기 확인 대기. 아키텍처 PDF·장애·정리 문서는 작성 |
-| P06 | 1/5 (20%) | BLOCKED | P06-02 A12 독립 판정 수행. P06-01·03·04·05는 운영 증빙과 최종 종료 조건 대기. [EVALUATION-OCI.md](EVALUATION-OCI.md)의 17개 판정 참조 |
+| P04 | 5/5 (100%) | PASS | 무료 범위·SSH 재확인, 승인된 main 배포, 기존 사이트 백업·Nginx reload·운영 로그, 외부 제품과 /health 및 배포 SHA 검증 완료 |
+| P05 | 3/5 (60%) | BLOCKED | P05-01·03·04 PASS. 운영 Playwright 18건과 제출물 4개 완료. P05-02는 실제 모바일 실측 대기. P05-05는 사용자 지시에 따른 운영 자원 보존으로 FAIL, 계정 비용은 확인 대기 |
+| P06 | 3/5 (60%) | BLOCKED | P06-02 A12 독립 판정, P06-03 제출물, P06-04 GitHub·로컬 main 커밋 확인 완료. P06-01·05는 운영 접근·비용 및 최종 증빙 대기. [EVALUATION-OCI.md](EVALUATION-OCI.md)의 17개 판정 참조 |
 
-**진행률.** 완료 단계 1/6 (16.7%), 세부 작업 PASS 13/28 (46.4%). 기본 B3-1 OCI와 V2.0 최종 판정은 각각 `BLOCKED`. 코디세이 공식 AWS 평가의 OCI 대체 인정은 미확인.
+**진행률.** 완료 단계 2/6 (33.3%), 세부 작업 PASS 22/28 (78.6%). 운영 배포는 `PASS`이며 기본 B3-1 OCI와 V2.0 최종 판정은 각각 `BLOCKED`. 코디세이 공식 AWS 평가의 OCI 대체 인정은 미확인.
 
-- **P01, P04 검증.** GitHub의 PR #5 merge `3bd6ef750cee21c5d97596aad164a9e208468c87`, PR #6 초기 head `6d0737114347c366a07b844d86984cca51f8b517` 확인. 원래 작업 트리의 P03-05 기록을 보존해 이번 변경에 포함. SSH는 등록 지문을 검증. OCI VM은 `ap-osaka-1`, `VM.Standard.E2.1.Micro`, Ubuntu 24.04.5, RAM 952 MiB와 약 46.6 GiB 디스크, Nginx 1.24.0 active 확인. 09:58 KST 외부 Chromium에서 `Welcome to nginx!` HTTP 200 및 /health 404 확인. 실제 제품 배포 SHA 기록은 적용 대기.
+- **P01, P04 배포 전 검증.** GitHub의 PR #5 merge `3bd6ef750cee21c5d97596aad164a9e208468c87`, PR #6 초기 head `6d0737114347c366a07b844d86984cca51f8b517` 확인. 원래 작업 트리의 P03-05 기록을 보존해 이번 변경에 포함. SSH는 등록 지문을 검증. OCI VM은 `ap-osaka-1`, `VM.Standard.E2.1.Micro`, Ubuntu 24.04.5, RAM 952 MiB와 약 46.6 GiB 디스크, Nginx 1.24.0 active 확인. 배포 전 09:58 KST 외부 Chromium에서 `Welcome to nginx!` HTTP 200 및 /health 404 확인.
 - **P03 검증.** `npm ci`는 기존 캐시와 잠금 파일 사용, `npm run typecheck`, `npm run build`, `P03_NGINX=1 P03_TEST_URL=<로컬 Nginx> npm run test:e2e` 통과. Chromium 156, 18건 약 1분. Ubuntu Nginx 1.24.0으로 /health `text/plain`, HTTP 200, 본문 HEX `4f 4b`, no-store, 정적 자산 캐시 및 CSP·nosniff·Referrer-Policy·Permissions-Policy 확인. 고정 Dockerfile 빌드 이미지 `sha256:964f19df1bdcda1b471817b9a7d9916a388727e0ba1f28a8f1b158cbc4bfc58e`의 Nginx 1.30.8에서 빌드 HTML 일치와 HTTP 200 /health `OK` 확인했다. 3D 시험의 소프트웨어 WebGL과 모바일 에뮬레이션은 기능 증빙이다.
 - **P03, P04 변경.** `src/App.tsx`, `src/datacenter/catalog.ts`의 OCI 설명 수정과 기존 PR 제품 전환 반영. `scripts/deploy-oci.sh`에 서버 측 잠금, 기본 사이트 체크섬, 외부 HTTP 확인 뒤 확정 및 실패 시 롤백 적용. `bash -n`, ShellCheck, 임시 파일·모의 SSH/HTTP의 정상 확정·외부 본문 불일치 복구·맞춤 기본 사이트 보호 3건 통과. 운영 Nginx 적용과 서버 측 실제 복구는 배포 시점에 확인한다.
-- **P05, P06 산출물.** [아키텍처 PDF](docs/architecture.pdf), [README 외부 접속 항목](README.md#현재-상태-및-배포-정보), [외부 사전 캡처](docs/screenshots/oci-before-deploy.png), [로컬 제품 캡처](docs/screenshots/oci-local-product.jpg), [장애 해결 보고서](docs/troubleshooting.md), [정리 체크리스트](docs/cleanup-checklist.md), [OCI 평가표](EVALUATION-OCI.md), [배포 절차](docs/OCI-DEPLOY.md).
-- **재개 조건.** OCI 콘솔에서 오사카 홈 리전, AMD VM·부트 볼륨 Always Free 표시, 계정 합산 볼륨 사용량과 Cost Analysis를 확인한다. SSH 접근을 제한할 관리 출발지와 안전한 재접속 수단을 확인한다. 이후 P04-02~05 배포, 실제 외부 Playwright와 모바일 실측, A12 변경 영향 재판정으로 이어간다.
+- **P06-04 병합과 동기화.** 사용자가 PR #6 병합을 승인했다. 검증된 PR head `a75a7ff2da87e2dd326b744dfda66c872df6a180`을 GitHub에서 병합했다. 원격과 로컬 main의 커밋은 `8250908e9aad66d67367b3fac1975a6159ea3544`로 일치했다. 두 트리의 제품·문서 파일과 이전 로컬 확인 기록을 대조했다. 병합 후 확인은 이 로컬 ROADMAP에 기록한다.
+- **P01-04, P04-01 계정 증빙 추가.** M00이 사용자 제공 OCI 콘솔의 ‘결제 업그레이드 및 관리’ 화면에서 계획 유형 ‘무료 계층’, ‘무료 체험 중’ 배너, 구독 시작일 2026-12-10을 확인했다. ‘비용 분석 → 서비스별 비용’의 2026-12-01~11(UTC) 구간에 표시된 비용이 없다. 화면은 사용량 집계가 통상 약 24시간 지연된다고 안내한다. ‘인프라 리전’ 화면에 Japan Central (Osaka), `ap-osaka-1`이 ‘홈 리전’ 및 ‘가입됨’으로 표시되어 기존 VM 리전과 일치한다. 체험 크레딧 잔액, VM·부트 볼륨의 Always Free 적용과 계정 합산 사용량은 확인 대기다. [Oracle 비용 분석](https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/costanalysisoverview.htm) · [Always Free 한도 안내](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm)
+- **P01-04, P04-01 저장소 조회.** 사용자 제공 OCI 콘솔에서 오사카 홈 리전의 루트 컴파트먼트에 블록 볼륨 0개, `codyssey-b3-1 (Boot Volume)` 1개를 확인했다. 부트 볼륨은 47 GB, 상태 ‘사용 가능’이고, 목록에 Always Free 번역 키 `listBootVolumes.alwaysFree`가 표시된다. 해당 컴파트먼트 합계 47 GB는 무료 저장소 한도 200 GB의 23.5%다. 계정 전체 사용량은 다른 컴파트먼트의 저장소 유무 확인까지 대기한다. [Oracle Always Free 저장소](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm)
+- **P04-01 운영 대상 확인.** M00(A07·A09)이 OCI 인스턴스 목록에서 오사카 루트의 `codyssey-b3-1` 1대가 AMD E2.1.Micro, ‘상시 무료’, ‘실행 중’인 것을 확인했다. 기존 SSH 지문으로 접속해 Nginx active와 설정 검사 통과, 운영 파일시스템 가용 42 GiB 및 네트워크 인터페이스 부팅 이후 누적 송신 15,833,761 바이트를 재확인했다. 기존 상시 무료 VM과 볼륨에 정적 파일만 교체하므로 체험 크레딧을 사용하는 자원 추가나 변경은 없다. 배포 대상의 예상 추가 인프라 비용은 0이다. 계정 전체 사용량 및 체험 크레딧 잔액은 P01-04 확인 항목으로 남긴다. [Oracle Always Free 리소스](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) · [체험 종료 시 Always Free 적용](https://docs.oracle.com/en-us/iaas/Content/GSG/Tasks/signingup_topic-What_Happens_When_the_Promotion_Expires.htm)
+- **P04-02~05, P05-01 운영 배포와 통합 시험.** M00(A07·A08·A10)이 `main` 커밋 `8250908e9aad66d67367b3fac1975a6159ea3544`의 정적 파일을 2026-12-11 10:39:41 KST에 배포했다. 기존 사이트 백업은 운영 VM의 `/var/www/ai-cloud-lab/backups/20261211T013940Z-23649`에 있다. Nginx 설정 검사·reload·서비스 active 및 릴리스 SHA를 SSH로 대조했다. 외부 홈 HTTP 200과 빌드 HTML의 바이트 일치, /health HTTP 200·`text/plain`·`no-store` 및 본문 `4f 4b` 확인. 배포 전 로컬과 배포 후 공개 주소의 Playwright 18개가 각각 통과했다. A12는 10:39:57 KST에 외부 응답을 별도로 확인했다.
+- **P05-02 운영 전송량 측정.** M00(A10)이 운영 URL에서 Chromium 156의 새 캐시 컨텍스트, Pixel 7 에뮬레이션(412×839, DPR 2.625), SwiftShader WebGL 2 및 저품질로 `tests/profile.mjs`를 실행했다. 초기 2D 압축 응답 본문 합계 223,863바이트, 초기 3D 요청 0건, 3D 진입 추가 293,156바이트(합계 517,019바이트)를 확인했다. 3D 준비는 959 ms였고, 30.61초 표본 중 활성 29.15초에서 평균 49.37 FPS, p95 프레임 시간 41.3 ms로 측정했다. 이 수치는 에뮬레이션 증빙이며 실제 휴대폰의 30 FPS 실측은 대기다.
+- **P04-04, P06-01 운영 재확인.** 2026-12-11 11:15 KST에 동일 운영 SHA, 공개 홈 HTTP 200과 /health 본문 `4f 4b`를 확인했다. VM에서 OCI 메타데이터의 서브넷 `10.0.0.0/24`, OS 기본 경로 게이트웨이 `10.0.0.1`, 외부 Oracle HTTPS 200을 확인했다. 전역 IPv6 주소 0개, 방화벽 영구 저장 서비스 활성, IPv4 SSH 22의 전체 허용 규칙이 확인됐다. 부팅 이후 VM 송신 누계는 25,931,425바이트다. OCI 콘솔에 연결된 경로표와 IGW 대상, 적용 보안 목록·NSG 및 IAM 정책, 배포 후 계정 비용 집계는 확인 대기다. 사용자가 학교 외 장소에서도 SSH로 관리한다고 확인했다. 해당 관리 연결의 출발지와 새 접속을 확인한 뒤 제한한다.
+- **SSH 변경 준비.** `sshd -T` 기본 설정에서 공개키 인증이 활성이고 비밀번호·키보드 대화형 인증이 비활성임을 확인했다. 영구 저장된 IPv4·IPv6 방화벽 파일은 각각 `iptables-restore --test`, `ip6tables-restore --test`를 통과했다. 규칙 적용은 학교 외 접속의 출발지 확인 대기다.
+- **P05, P06 산출물.** [아키텍처 PDF](docs/architecture.pdf), [README 외부 접속 항목](README.md#현재-상태-및-배포-정보), [운영 홈](docs/screenshots/oci-live-product.jpg), [운영 3D](docs/screenshots/oci-live-3d.jpg), [운영 상태 확인](docs/screenshots/oci-live-health.jpg), [장애 해결 보고서](docs/troubleshooting.md), [정리 체크리스트](docs/cleanup-checklist.md), [OCI 평가표](EVALUATION-OCI.md), [배포 절차](docs/OCI-DEPLOY.md).
+- **남은 확인.** 루트 외 저장소 사용 여부와 체험 크레딧 잔액은 계정 전체 운영 증빙으로 남아 있다. 스토리지 → 블록 스토리지에서 각 컴파트먼트의 볼륨 크기를 대조하고, 비용 분석은 배포 이후의 사용량이 반영된 시점에 다시 확인한다. SSH 접근 제한은 관리 출발지와 안전한 재접속 수단을 확인한 뒤 수행한다. [OCI 볼륨 목록 안내](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/listingvolumes.htm)
 
 
 2026-12-04 P01~P04 작업 기록. 판정은 현재 확인한 증빙을 근거로 한다.

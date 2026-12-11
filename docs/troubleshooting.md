@@ -11,9 +11,9 @@
 ## HTTP 80 및 외부 접근
 
 - 가설과 구축 기록. 외부 요청에는 IGW 경로, 공개 IP, OCI 보안 목록 또는 NSG, Ubuntu 방화벽, Nginx 리스너가 모두 필요하다. 사용자 제공 구축 기록에서 OCI 보안 목록과 Ubuntu 방화벽에 TCP 80을 허용했다.
-- 검증. SSH로 확인한 Ubuntu INPUT 체인에 TCP 80 허용과 최종 REJECT가 있었다. Nginx는 active였고 `nginx -t`가 성공했다. 별도 외부 Chromium과 curl에서 홈 HTTP 200을 확인했다. VM에서 Oracle 공개 홈페이지로 HTTPS 아웃바운드 HTTP 200도 확인했다. OCI의 연결된 경로표와 적용 보안 규칙은 콘솔에서 확인이 필요하다.
+- 검증. SSH로 확인한 Ubuntu INPUT 체인에 TCP 80 허용과 최종 REJECT가 있었다. Nginx는 active였고 `nginx -t`가 성공했다. 별도 외부 Chromium과 curl에서 홈 HTTP 200을 확인했다. 운영 VM에서 메타데이터의 서브넷 `10.0.0.0/24`, OS의 기본 게이트웨이 `10.0.0.1`, Oracle 공개 홈페이지로 HTTPS 아웃바운드 HTTP 200을 확인했다. OCI 서브넷에 연결된 경로표의 IGW 대상과 적용 보안 규칙은 콘솔 확인 대기다.
 - 후속 장애. 외부 홈의 제목은 `Welcome to nginx!`였고 `/health`는 HTTP 404였다. VM 루프백에서도 홈 200과 `/health` 404가 재현됐다. 활성 사이트는 Ubuntu 패키지 체크섬과 일치하는 기본 사이트였다. 이 증상은 HTTP 경로가 열려 있어도 제품과 상태 경로를 아직 제공하지 않는다는 근거다. [외부 Chromium 캡처](screenshots/oci-before-deploy.png)
-- 조치와 다음 검증. 로컬 Ubuntu Nginx에서 OCI 제품 설정과 빌드 파일을 실행해 홈·`/health` 200 및 정확한 `OK`를 검증했다. 실제 VM 적용 뒤에는 외부 Chromium에서 제품 제목과 상호작용을 확인하고 HTTP 200 및 정확한 `OK`를 기록한다.
+- 조치와 재검증. 로컬 Ubuntu Nginx에서 제품 설정을 검증한 뒤 2026-12-11 10:39:41 KST에 검증 커밋 `8250908e9aad66d67367b3fac1975a6159ea3544`의 정적 파일을 배포했다. Nginx 설정 검사와 reload 로그가 정상이며, 외부 클라이언트에서 홈 HTTP 200과 빌드 HTML의 바이트 일치, /health HTTP 200 및 정확한 `OK` 2바이트를 확인했다. [운영 제품 화면](screenshots/oci-live-product.jpg) · [운영 상태 확인](screenshots/oci-live-health.jpg)
 
 ## 점검 순서와 재발 방지
 
@@ -28,7 +28,7 @@
 | TCP 수신 | 적용 목표 | 이번 확인 |
 | --- | --- | --- |
 | 80 HTTP | 인터넷 전체에서 웹 접근 허용 | Ubuntu 허용 및 외부 HTTP 응답 확인. OCI 허용은 사용자 제공 구축 기록 기준 |
-| 22 SSH | 승인된 관리자의 고정 공개 IPv4만 /32로 허용 | Ubuntu에서 전체 IPv4 허용 확인. OCI 전체 허용은 사용자 제공 기록 기준. 적용할 관리 IP 확인 대기 |
+| 22 SSH | 승인된 관리 연결의 공개 IPv4만 지정해서 허용 | Ubuntu에서 전체 IPv4 허용 확인. OCI 전체 허용은 사용자 제공 기록 기준. 학교 외 관리 연결의 출발지와 새 SSH 접속 확인 대기 |
 | 443 HTTPS | 인증서를 적용하는 선택 보너스에서 허용 | Ubuntu INPUT의 별도 허용 없음 |
 | 그 밖의 TCP | 신규 수신 차단, DB 관리 포트 비공개 | Ubuntu INPUT에서 80·22 외 신규 TCP는 최종 REJECT 적용. OCI 실규칙 조회 대기 |
 

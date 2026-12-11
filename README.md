@@ -71,7 +71,7 @@ AWS 무료 이용 기간 만료에 따른 이전 Railway 대체안을 종료하�
 | 결과물 | 예정 경로 / 증빙 | 상태 |
 | --- | --- | --- |
 | 아키텍처 다이어그램 | [OCI 구성도](docs/architecture.pdf) | 작성 완료, 콘솔 확인 대기 항목 표시 |
-| 외부 접속 증빙 | [외부 배포 전 화면](docs/screenshots/oci-before-deploy.png), [로컬 제품 화면](docs/screenshots/oci-local-product.jpg) | 외부 제품 접속 증빙 대기 |
+| 외부 접속 증빙 | [운영 제품 화면](docs/screenshots/oci-live-product.jpg), [운영 3D 화면](docs/screenshots/oci-live-3d.jpg), [운영 상태 확인](docs/screenshots/oci-live-health.jpg) | 외부 A/B 접속 확인 완료 |
 | 장애 해결 보고서 | [트러블슈팅 보고서](docs/troubleshooting.md) | 작성 완료 |
 | 리소스 정리 | [정리 체크리스트](docs/cleanup-checklist.md) | 작성 완료, 사용자 지시에 따라 운영 자원 유지 |
 
@@ -427,9 +427,9 @@ curl -i http://127.0.0.1:18080/health
 
 #### 운영 배포 후속 보고 (2026-12-11 10:39 KST)
 
-사용자가 전달한 Codex 보고에는 배포 커밋 `8250908e9aad66d67367b3fac1975a6159ea3544`, 운영 URL http://129.225.173.242/, 외부 홈 HTTP 200 및 /health HTTP 200·OK 2바이트, 운영 Playwright 18/18 통과, P04 5/5 PASS, 전체 22/28 완료, 독립 평가 14 PASS·2 FAIL·1 BLOCKED가 기록되어 있다. 운영 자원은 유지되며 최종 종료는 BLOCKED이다. 이 보고는 아래 기존 배포 전 기록보다 후속 시점의 사용자 제공 정보이며, 이 README 작성 시 운영 응답을 독립 재검증한 것은 아니다.
+배포 보고에는 배포 커밋 `8250908e9aad66d67367b3fac1975a6159ea3544`, 운영 URL http://129.225.173.242/, 외부 홈 HTTP 200 및 /health HTTP 200·OK 2바이트, 운영 Playwright 18/18 통과, P04 5/5 PASS, 전체 22/28 완료가 기록되어 있다. 운영 자원은 유지되며 최종 종료는 BLOCKED이다.
 
-현재 GitHub의 [평가표](EVALUATION-OCI.md)는 배포 전 판정(12 PASS·3 FAIL·2 BLOCKED)을 담고 있으므로 최신 로컬 증빙의 동기화 및 A12 판정 대조가 필요하다. 기존 판정을 임의로 변경하지 않는다. SSH 관리 IP 제한, OCI 경로표 및 IAM 확인, 실제 휴대전화 30 FPS 측정, 배포 후 비용 집계와 자원 정리 인정 여부가 남아 있다.
+배포 후 A12 독립 평가 결과는 14 PASS·2 FAIL·1 BLOCKED다. SSH 관리 IP 제한, OCI 경로표 및 IAM 확인, 실제 휴대전화 30 FPS 측정, 배포 후 비용 집계와 자원 정리 인정 여부가 남아 있다. [OCI 평가표](EVALUATION-OCI.md)
 
 ### 로컬 실행
 
@@ -482,14 +482,16 @@ Live Cloud Monitor는 버튼을 누른 뒤 같은 주소의 `GET /health`를 한
 
 | 항목 | 상태 |
 | --- | --- |
-| OCI 계정/리전 | 사용자가 Free 확인, VM 리전 Osaka 확인. 홈 리전과 계정 전체 사용량·비용 확인 대기 |
+| OCI 계정/리전 | 무료 계층·무료 체험 확인. 홈 리전 Osaka(`ap-osaka-1`)의 기존 VM 한 대와 부트 볼륨 47 GB에 Always Free 표시 확인. 루트 외 저장소 사용량은 확인 대기 |
 | VCN 및 Compute | `codyssey-vcn` 사용자 제공 기록, `codyssey-b3-1` SSH 및 VM 메타데이터 확인 |
 | 서버 | AMD E2.1.Micro · Ubuntu 24.04.5 LTS · RAM 952 MiB |
 | SSH와 HTTP 80 | SSH 성공, Nginx 1.24.0 active와 Ubuntu TCP 80 허용 확인 |
 | SSH 22 | Ubuntu TCP 22 전체 IPv4 허용 상태 확인. 승인된 관리 IP 제한 및 재접속 검증 대기 |
-| 외부 A/B | 2026-12-11 09:58 KST 독립 Chromium에서 홈 HTTP 200 및 제목 `Welcome to nginx!`, /health HTTP 404. 실제 제품의 공개 URL과 배포 SHA는 적용 후 확인 필요 |
+| 외부 A/B | [AI Cloud Lab 3D](http://129.225.173.242/) 홈 HTTP 200, [/health](http://129.225.173.242/health) HTTP 200 및 정확히 2바이트 `OK`. 2026-12-11 10:39:41 KST 배포 및 10:39:57 KST A12 독립 확인 |
+| 운영 배포 커밋 | `8250908e9aad66d67367b3fac1975a6159ea3544` |
 | 로컬 제품 | 로컬 Ubuntu Nginx에서 홈 HTTP 200, /health HTTP 200 및 본문 `OK` 2바이트. Playwright 18건 통과 |
-| OCI 평가 17개 및 공식 인정 | 독립 A12 검토 12 PASS · 3 FAIL · 2 BLOCKED. 공식 AWS 대체 인정 미확인 |
-| 실제 비용 | 0원 목표. OCI Cost Analysis 및 계정 전체 부트·블록 사용량 확인 대기 |
+| 운영 브라우저 | 공개 주소를 대상으로 Playwright 18건 통과. 모바일 에뮬레이션에서 기능 동작 확인, 실제 모바일 30 FPS 확인 대기 |
+| OCI 평가 17개 및 공식 인정 | 독립 A12 검토 14 PASS · 2 FAIL · 1 BLOCKED. 공식 AWS 대체 인정 미확인 |
+| 비용 분석 | 2026-12-01~11(UTC)에 표시된 서비스 비용 없음. 최근 사용분의 집계 반영과 체험 크레딧 잔액 확인 대기 |
 
-제품 적용 후에는 외부 A 방식(실제 제품 브라우저 확인)과 B 방식(`GET /health`의 HTTP 200·`OK`)을 모두 기록한다. 이전 Railway 기준은 [MISSION-RAILWAY.md](MISSION-RAILWAY.md) 및 [EVALUATION-RAILWAY.md](EVALUATION-RAILWAY.md)에 보존한다.
+오사카 VM의 Nginx가 공개 IPv4의 TCP 80에서 정적 빌드를 제공한다. 외부 검증 A는 Chromium에서 실제 제품 홈이 정상 로딩되는지 확인했고, B는 `GET /health`의 상태와 본문을 바이트 단위로 대조했다. [배포 전 외부 화면](docs/screenshots/oci-before-deploy.png)과 [로컬 초기 제품 화면](docs/screenshots/oci-local-product.jpg)은 비교 증빙이다. 이전 Railway 기준은 [MISSION-RAILWAY.md](MISSION-RAILWAY.md) 및 [EVALUATION-RAILWAY.md](EVALUATION-RAILWAY.md)에 보존한다.

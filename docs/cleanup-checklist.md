@@ -4,8 +4,8 @@
 
 | AWS 대응 자원 | OCI 자원 및 추적 기준 | 상태와 근거 |
 | --- | --- | --- |
-| EC2 | Compute `codyssey-b3-1`, 호스트 `codyssey-b3-1-vnic` | **유지**. 2026-12-11 SSH와 인스턴스 메타데이터 확인 |
-| EBS | 현재 VM의 부트 볼륨 | **유지**. OS에서 약 46.6 GiB 디스크 확인. 콘솔 기준 할당량과 별도 볼륨·백업 목록은 확인 대기 |
+| EC2 | Compute `codyssey-b3-1`, 호스트 `codyssey-b3-1-vnic` | **유지**. 2026-12-11 SSH·인스턴스 메타데이터 및 콘솔의 상시 무료·실행 중 확인 |
+| EBS | 현재 VM의 부트 볼륨 | **유지**. OCI 콘솔의 오사카 루트 컴파트먼트에서 Always Free 표시가 있는 부트 볼륨 1개 47 GB 및 별도 블록 볼륨 0개 확인. 다른 컴파트먼트·백업 목록은 확인 대기 |
 | EIP | VM에 연결된 공개 IPv4 | **유지**. 외부 HTTP 200 및 SSH 확인. Ephemeral/Reserved 유형은 콘솔 확인 대기 |
 | IGW | `codyssey-vcn`의 인터넷 게이트웨이 및 기본 경로 | **유지 예정**. 외부와 VM 간 왕복 확인. 콘솔의 게이트웨이 연결 및 경로표 식별 정보는 확인 대기 |
 | VPC | `codyssey-vcn` 10.0.0.0/16, 공개 및 비공개 서브넷 | **유지**. 이름과 CIDR은 구축 기록 기준. 태그와 추가 게이트웨이의 실재·연결 관계는 확인 대기 |
@@ -22,6 +22,6 @@
 
 ## 무료 사용량 및 비용
 
-사용자가 계정 유형을 Free라고 확인했다. OCI는 홈 리전의 E2.1.Micro 최대 2대와 부트·블록 볼륨 합산 200 GB를 Always Free 범위로 안내한다. 이번에 확인한 VM의 형태와 단일 디스크 크기는 이 안내 범위에 들어간다. 홈 리전, 실제 Always Free 표기, 계정 전체 사용량, 잔여 할당량, 청구액은 별도 계정 증빙이 필요하다. [Oracle Always Free 리소스](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm)
+OCI 콘솔에서 무료 계층·무료 체험 상태와 VM 리전 Osaka(`ap-osaka-1`)가 계정의 홈 리전임을 확인했다. OCI는 홈 리전의 E2.1.Micro 최대 2대와 부트·블록 볼륨 합산 200 GB를 Always Free 범위로 안내한다. 오사카 루트에는 상시 무료 E2.1.Micro 한 대와 Always Free 표시가 있는 부트 볼륨 47 GB가 있다. 루트 외 저장소 사용량은 확인 대기다. [Oracle Always Free 리소스](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm)
 
-비용이 보이면 청구 기간, 서비스, 리전, 컴파트먼트로 좁힌 뒤 VM, 부트·블록 볼륨과 백업, 공개 IP, egress 및 추가 서비스의 항목을 자원 목록과 대조한다. 데이터 갱신 시각을 함께 기록하고 불필요한 자원은 종료 승인을 받은 범위에서만 정리한다. 0원은 목표 금액이며 실청구 확인값은 대기 중이다. [OCI Cost Analysis](https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/costanalysisoverview.htm)
+사용자가 제공한 ‘비용 분석 → 서비스별 비용’ 화면의 2026-12-01~11(UTC) 구간에 표시된 비용이 없다. 화면에 명시된 사용량 집계 지연은 통상 약 24시간이다. 최근 사용량 반영, 체험 크레딧 잔액과 최종 청구액은 확인 대기다. 비용이 보이면 청구 기간, 서비스, 리전, 컴파트먼트로 좁힌 뒤 VM, 부트·블록 볼륨과 백업, 공개 IP, egress 및 추가 서비스의 항목을 자원 목록과 대조한다. [OCI Cost Analysis](https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/costanalysisoverview.htm)
