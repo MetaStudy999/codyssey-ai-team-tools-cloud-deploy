@@ -56,9 +56,17 @@ fi
 if [[ -e $enabled || -L $enabled ]]; then
   [[ -L $enabled && $(readlink -f "$enabled") == "$available" ]] || exit 2
 fi
-if [[ -e $current || -L $current ]]; then
-  [[ -L $current ]] || exit 2
+if [[ -e $available || -L $available ]]; then
+  [[ -f $available && ! -L $available ]] || exit 2
 fi
+if [[ -e $current || -L $current ]]; then
+  [[ -L $current && $(readlink "$current") == "$base/releases/"* ]] || exit 2
+fi
+for entry in /etc/nginx/conf.d/*.conf; do
+  [[ -e $entry || -L $entry ]] || continue
+  echo "Existing conf.d configuration: $entry; review manually." >&2
+  exit 2
+done
 sudo nginx -t
 tar -xzf "$tmp/site.tgz" -C "$tmp" --no-same-owner --no-same-permissions
 test -s "$tmp/dist/index.html"
