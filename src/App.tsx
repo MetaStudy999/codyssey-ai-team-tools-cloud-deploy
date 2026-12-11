@@ -294,7 +294,7 @@ export default function App() {
               <ol className="team-flow" aria-label="AI 전문팀 작업 흐름"><li>기획·설계</li><li>개발·배포</li><li>운영·평가</li></ol>
             </article>
             <article><span className="icon-tile"><Icon name="code" /></span><h3>개발 현황</h3>
-              <p>로컬에서 2D 학습, 3D 탐험과 세 가지 교육용 모의실험을 실행할 수 있습니다. 공개 OCI 서비스 검증은 배포 단계에서 진행합니다.</p>
+              <p>2D 학습, 3D 탐험과 세 가지 교육용 모의실험을 제공합니다. 실감형 체험관에서 현재 웹 서비스의 응답을 확인할 수 있습니다.</p>
               <a href="#demo" onClick={(event) => navigate(event, 'demo')} className="text-link">실감형 체험관 <Icon name="arrow" size={16} /></a>
             </article>
           </div>

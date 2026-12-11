@@ -12,7 +12,7 @@ export const zones = [
     x: 3, z: -8.5, color: '#62dae9', deviceId: 'switch', device: '라우터·스위치 랙',
     description: '패치 패널이 케이블을 정리하고, 스위치가 내부 장비를 연결하며, 라우터가 다른 네트워크로 트래픽을 전달합니다.',
     deviceDescription: 'DNS는 이름을 주소로 바꿉니다. OCI의 공개 IP 요청은 인터넷 게이트웨이·서브넷 경로·방화벽을 거쳐 Nginx 수신 포트에 도달합니다.',
-    question: '도메인 확인이 성공했어도 대상 PORT가 틀리면 어떻게 될까요?',
+    question: '방화벽에서 허용한 포트와 Nginx가 수신하는 포트가 다르면 어떻게 될까요?',
     answer: '방화벽에서 허용한 포트와 Nginx의 수신 포트가 다르면 연결이 실패할 수 있습니다.',
   },
   {
