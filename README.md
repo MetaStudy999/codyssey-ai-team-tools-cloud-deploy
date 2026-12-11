@@ -116,6 +116,10 @@ Live Cloud Monitor는 버튼을 누른 뒤 같은 주소의 `GET /health`를 한
 
 </details>
 
+### OCI 배포 실행
+
+[OCI 배포 안내](docs/OCI-DEPLOY.md) 및 `scripts/deploy-oci.sh`를 따른다. OCI VM에는 정적 파일만 배포하며 Nginx 설정은 `nginx/oci.conf`를 사용한다. 기존 Dockerfile은 로컬 재현 및 선택 보너스 실습에 유지한다. 실제 배포 전 무료 사용량·권한을 확인한다.
+
 ### 현재 상태 및 배포 정보
 
 2026-12-11 사용자 제공 OCI 콘솔 및 터미널 증빙 기준. 이전 Railway 작업 기록은 ROADMAP의 기존 이력에 보존한다.
