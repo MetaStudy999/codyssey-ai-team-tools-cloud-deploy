@@ -70,10 +70,10 @@ AWS 무료 이용 기간 만료에 따른 이전 Railway 대체안을 종료하�
 
 | 결과물 | 예정 경로 / 증빙 | 상태 |
 | --- | --- | --- |
-| 아키텍처 다이어그램 | docs/architecture.png 또는 PDF | 미작성 |
-| 외부 접속 증빙 | README.md의 실제 URL 및 스크린샷 | 미검증 |
-| 장애 해결 보고서 | docs/troubleshooting.md 또는 PDF | 미작성 |
-| 리소스 정리 | docs/cleanup-checklist.md | 미작성 |
+| 아키텍처 다이어그램 | [OCI 구성도](docs/architecture.pdf) | 작성 완료, 콘솔 확인 대기 항목 표시 |
+| 외부 접속 증빙 | [외부 배포 전 화면](docs/screenshots/oci-before-deploy.png), [로컬 제품 화면](docs/screenshots/oci-local-product.jpg) | 외부 제품 접속 증빙 대기 |
+| 장애 해결 보고서 | [트러블슈팅 보고서](docs/troubleshooting.md) | 작성 완료 |
+| 리소스 정리 | [정리 체크리스트](docs/cleanup-checklist.md) | 작성 완료, 사용자 지시에 따라 운영 자원 유지 |
 
 ### 로컬 실행
 
@@ -116,22 +116,24 @@ Live Cloud Monitor는 버튼을 누른 뒤 같은 주소의 `GET /health`를 한
 
 </details>
 
+### OCI 배포 실행
+
+[OCI 배포 안내](docs/OCI-DEPLOY.md) 및 `scripts/deploy-oci.sh`를 따른다. OCI VM에는 정적 파일만 배포하며 Nginx 설정은 `nginx/oci.conf`를 사용한다. 기존 Dockerfile은 로컬 재현 및 선택 보너스 실습에 유지한다. 실제 배포 전 무료 사용량·권한을 확인한다.
+
 ### 현재 상태 및 배포 정보
 
-2026-12-11 사용자 제공 OCI 콘솔 및 터미널 증빙 기준. 이전 Railway 작업 기록은 ROADMAP의 기존 이력에 보존한다.
+2026-12-11(KST) 사용자 제공 구축 기록과 iMac OrbStack Ubuntu의 SSH·curl·Chromium 검증 기준. 이전 Railway 작업 기록은 ROADMAP에 보존한다.
 
 | 항목 | 상태 |
 | --- | --- |
-| OCI 계정/리전 | 무료 계층, 오사카 |
-| VCN 및 Compute | codyssey-vcn, codyssey-b3-1 실행 확인 |
-| 서버 | AMD E2.1.Micro, Ubuntu 24.04.5, 1GB RAM |
-| SSH/Nginx | 접속 및 Nginx 1.24.0 active, localhost HTTP 200 확인 |
-| HTTP 80 | OCI 및 Ubuntu 수신 허용 확인, 서버 내부 공인 IP curl 200 확인 |
-| SSH 22 | 전체 공개 상태, 승인된 관리 IP 제한 및 재접속 검증 필요 |
-| 실제 외부 접속 및 제품 URL | 미검증, 배포 후 기록 |
-| 제품 배포 및 /health | 미실시/미검증 |
-| P01~P03 기존 증빙 | 플랫폼 독립적인 증빙 재사용, OCI 변경 영향 범위만 재검증 |
-| OCI 평가 17개 및 공식 인정 | 미평가 / 미확인 |
-| 실제 비용 | 확인 필요; 유료 전환 금지 |
+| OCI 계정/리전 | 사용자가 Free 확인, VM 리전 Osaka 확인. 홈 리전과 계정 전체 사용량·비용 확인 대기 |
+| VCN 및 Compute | `codyssey-vcn` 사용자 제공 기록, `codyssey-b3-1` SSH 및 VM 메타데이터 확인 |
+| 서버 | AMD E2.1.Micro · Ubuntu 24.04.5 LTS · RAM 952 MiB |
+| SSH와 HTTP 80 | SSH 성공, Nginx 1.24.0 active와 Ubuntu TCP 80 허용 확인 |
+| SSH 22 | Ubuntu TCP 22 전체 IPv4 허용 상태 확인. 승인된 관리 IP 제한 및 재접속 검증 대기 |
+| 외부 A/B | 2026-12-11 09:58 KST 독립 Chromium에서 홈 HTTP 200 및 제목 `Welcome to nginx!`, /health HTTP 404. 실제 제품의 공개 URL과 배포 SHA는 적용 후 확인 필요 |
+| 로컬 제품 | 로컬 Ubuntu Nginx에서 홈 HTTP 200, /health HTTP 200 및 본문 `OK` 2바이트. Playwright 18건 통과 |
+| OCI 평가 17개 및 공식 인정 | 독립 A12 검토 12 PASS · 3 FAIL · 2 BLOCKED. 공식 AWS 대체 인정 미확인 |
+| 실제 비용 | 0원 목표. OCI Cost Analysis 및 계정 전체 부트·블록 사용량 확인 대기 |
 
-제품 배포 커밋·URL·A/B 검증 시각·증빙·정리 결과를 기록하고 독립 평가 전 PASS를 선언하지 않는다. 이전 Railway 기준은 [MISSION-RAILWAY.md](MISSION-RAILWAY.md) 및 [EVALUATION-RAILWAY.md](EVALUATION-RAILWAY.md)에 보존한다.
+제품 적용 후에는 외부 A 방식(실제 제품 브라우저 확인)과 B 방식(`GET /health`의 HTTP 200·`OK`)을 모두 기록한다. 이전 Railway 기준은 [MISSION-RAILWAY.md](MISSION-RAILWAY.md) 및 [EVALUATION-RAILWAY.md](EVALUATION-RAILWAY.md)에 보존한다.
