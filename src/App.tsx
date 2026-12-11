@@ -19,7 +19,7 @@ const cards: { id: Section; title: string; english: string; description: string;
   { id: 'network', title: '네트워크', english: 'Networking', description: 'DNS부터 HTTPS와 프록시까지 웹 요청이 이동하는 경로를 따라갑니다.', icon: 'network', color: 'cyan' },
   { id: 'container', title: '컨테이너', english: 'Containers', description: 'Docker 이미지와 실행 중인 컨테이너, Nginx가 맡는 역할을 알아봅니다.', icon: 'layers', color: 'mint' },
   { id: 'security', title: '정보보호', english: 'Security', description: 'TLS, 접근 제어, 최소 권한이 서비스에 적용되는 방식을 배웁니다.', icon: 'shield', color: 'amber' },
-  { id: 'deployment', title: '배포 실습', english: 'Deployment', description: 'GitHub의 소스가 Docker와 Railway를 거쳐 공개되는 과정을 익힙니다.', icon: 'deploy', color: 'blue' },
+  { id: 'deployment', title: '배포 실습', english: 'Deployment', description: 'GitHub 소스를 빌드하고 OCI 가상 서버의 Nginx로 공개하는 과정을 익힙니다.', icon: 'deploy', color: 'blue' },
 ]
 
 type SimulationSnapshot = {
@@ -294,7 +294,7 @@ export default function App() {
               <ol className="team-flow" aria-label="AI 전문팀 작업 흐름"><li>기획·설계</li><li>개발·배포</li><li>운영·평가</li></ol>
             </article>
             <article><span className="icon-tile"><Icon name="code" /></span><h3>개발 현황</h3>
-              <p>로컬에서 2D 학습, 3D 탐험과 세 가지 교육용 모의실험을 실행할 수 있습니다. 공개 Railway 서비스 검증은 배포 단계에서 진행합니다.</p>
+              <p>로컬에서 2D 학습, 3D 탐험과 세 가지 교육용 모의실험을 실행할 수 있습니다. 공개 OCI 서비스 검증은 배포 단계에서 진행합니다.</p>
               <a href="#demo" onClick={(event) => navigate(event, 'demo')} className="text-link">실감형 체험관 <Icon name="arrow" size={16} /></a>
             </article>
           </div>
